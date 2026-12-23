@@ -34,7 +34,81 @@
 </div>
 
 
-> **About this fork:** it adds a minimalist interface layer (KS Theme), a clearer audio track menu and an optional audio track preference. See [KS-CHANGES.md](KS-CHANGES.md). Everything below is upstream Stremio Kai's own description.
+<div align="center"><h2>KS Theme for Stremio Kai</h2></div>
+
+![The home screen with the KS Theme: a full-width banner, a floating navigation pill at the top, and the Continue watching shelf below](images/hero.jpg)
+
+This fork of Stremio Kai gives it a quieter, cleaner look, inspired by the Apple TV app: black backgrounds, big artwork, glass panels and no glow. It also adds a few things I wanted while watching: which audio track is which, who that actor is, and a player that stays out of the way. Everything else is Kai as it is, and the theme switches off with one key.
+
+**[Download](https://github.com/KSilvagnoli/Stremio-Kai_KS_Theme/archive/refs/heads/main.zip)** · [Install](#install-the-ks-theme) · [What's new](#whats-new) · [Made with AI](#made-with-ai) · [Every change in detail](KS-CHANGES.md)
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/kevinsilvagnoli)
+
+The screenshots use made-up titles, artwork and people, so no real posters are shown.
+
+### What's new
+
+**A details page that tells you what you're about to play.** Each stream gets its own row with quality, source, HDR type, audio, size and bitrate. Dolby is blue and DTS is orange. Filter to 4K or 1080p, and the best match sits on top. The IMDb rating is in black and white, so it fits the look.
+
+![A movie details page: title, IMDb score and quality tags, a Cast and crew button and the play buttons on the left, and the stream picker on the right](images/details.jpg)
+
+![The stream picker switching between All, 4K and 1080p](images/stream_filter.gif)
+
+**A player that stays out of the way.** The time is at the top. Next to it are chips for the audio, the picture, the frame rate (it follows SVP) and when the film ends. A compact control bar sits at the bottom, and it all fades away while you watch.
+
+![The player with controls shown: title top left, clock in the middle, chips for audio, picture, frame rate and end time top right, and a compact control bar at the bottom](images/player.jpg)
+
+Drag either end of the bar to make it wider or narrower, and it stays centred. Double-click an end to reset it.
+
+![The control bar being dragged by one end, growing and shrinking evenly around its centre](images/bar_resize.gif)
+
+**Know which audio track is which.** The audio menu shows every track's language, channels and format. English tracks come first, then Spanish, then the rest. An optional script can start every film on 5.1 for a soundbar, or 7.1 for headphones.
+
+![The player with the audio menu open: tracks by language, each with its channel layout and format](images/audio_menu.jpg)
+
+**Who is that?** Press the cast button, or `C`, while the film plays. Pick someone to see what else they're in, and what you already have in your library. It only opens when you ask, never on pause.
+
+![The cast button opening the cast panel, a second actor being selected so the list of other films changes, then the panel closing](images/cast_panel.gif)
+
+<details><summary>Show the Cast and crew and Person screens</summary>
+
+![The Cast and crew screen: round portraits with names and character names, followed by the crew](images/cast.png)
+
+![The Person screen for one actor: name, title count and filters above their other films, with In library tags](images/person.png)
+
+</details>
+
+<details><summary>Show the Library and a series page</summary>
+
+![The Library: a large title, filter pills and a grid of posters with progress bars](images/library.png)
+
+![A series page: title and description on the left, and the season picker with episodes on the right](images/series.jpg)
+
+</details>
+
+### Install the KS Theme
+
+1. Install [Stremio Kai](https://github.com/allecsc/Stremio-Kai/releases/latest) if you haven't yet, and close it.
+2. [Download this repo](https://github.com/KSilvagnoli/Stremio-Kai_KS_Theme/archive/refs/heads/main.zip) and open the zip.
+3. Copy its `portable_config` folder into your Kai folder (`%LOCALAPPDATA%\Programs\Stremio Kai`) and let it merge.
+4. Start Kai.
+
+- **Switch it off and on:** `Ctrl+Alt+K`, no restart needed.
+- **Remove it:** delete `portable_config\webmods\zz KS Theme` and restart Kai.
+- **Other work by an actor:** this needs your own free [TMDB](https://www.themoviedb.org/settings/api) key, saved in Kai's settings under Enhanced Metadata. Without one you still get the cast with photos, and a "Search Kai" button for the rest.
+- **Audio track preference:** this is off until you switch it on in `portable_config\script-opts\audio-prefer.conf`, which has ready-made settings for a soundbar and for headphones.
+
+### Made with AI
+
+I built this together with AI. The ideas, the decisions and the testing in Kai are mine. Claude wrote the code and these pages. All the credit for Stremio Kai itself goes to [allecsc](https://github.com/allecsc) and its contributors.
+
+### Free, and staying free
+
+If it made your movie nights better, you can [leave a tip on Ko-fi](https://ko-fi.com/kevinsilvagnoli). It's completely optional. Found something that doesn't work, or have an idea? Leave me a message [on Ko-fi](https://ko-fi.com/kevinsilvagnoli).
+
+---
+
+*Everything below is Stremio Kai's own description.*
 
 <div align="center"><h2>✨ What is Stremio Kai?</h2></div>
 
