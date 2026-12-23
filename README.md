@@ -1,40 +1,4 @@
-<img height="0" alt="AIO-logo-allecsc" src="https://github.com/user-attachments/assets/4ff6d062-8b2e-4cfe-9d14-358834142c13" />
-<img width="0" alt="Stremio-Kai-v4.0" src="https://github.com/user-attachments/assets/bd873188-cc6b-45c4-bf82-289e17752b00" />
-
-<div align="center">
-<img width="200" alt="Stremio-Kai-v4.0" src="https://github.com/user-attachments/assets/36bc9425-24bc-4334-ac66-9c5645319afc" />
-
-  <h1>Stremio Kai</h1>
-
-  <p><i>A custom Stremio + MPV build that offers premium features and feels amazing—even on modest hardware.</i></p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/PLATFORM-WINDOWS-0078d4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Only">
-  <a href="https://github.com/allecsc/Stremio-Kai/releases/latest">
-    <img src="https://img.shields.io/github/v/release/allecsc/Stremio-Kai?label=DOWNLOAD&style=for-the-badge&color=44cc11&logo=github" alt="Download">
-  </a>
-  <a href="https://github.com/allecsc/Stremio-Kai/wiki">
-    <img src="https://img.shields.io/badge/DOCS-WIKI-007ec6?style=for-the-badge&logo=gitbook&logoColor=white" alt="Wiki">
-  </a>
-  <a href="https://github.com/allecsc/Stremio-Kai/issues">
-    <img src="https://img.shields.io/badge/REPORT-ISSUE-e05d44?style=for-the-badge&logo=github&logoColor=white" alt="Report">
-  </a>
-  <img src="https://img.shields.io/github/downloads/allecsc/Stremio-Kai/total?style=for-the-badge&color=6a737d&label=Downloads" alt="Total Downloads">
-</p>
-  
-</div>
-
----
-
-
-<div align="center">
-  
-  <img width="1920" alt="Main Page" src="https://github.com/user-attachments/assets/66b40b66-9888-42af-95c7-2c0b25e15788" />
-
-</div>
-
-
-<div align="center"><h2>KS Theme for Stremio Kai</h2></div>
+# KS Theme for Stremio Kai
 
 ![The home screen with the KS Theme: a full-width banner, a floating navigation pill at the top, and the Continue watching shelf below](images/hero.jpg)
 
@@ -46,7 +10,7 @@ This fork of Stremio Kai gives it a quieter, cleaner look, inspired by the Apple
 
 The screenshots use made-up titles, artwork and people, so no real posters are shown.
 
-### What's new
+## What's new
 
 **A details page that tells you what you're about to play.** Each stream gets its own row with quality, source, HDR type, audio, size and bitrate. Dolby is blue and DTS is orange. Filter to 4K or 1080p, and the best match sits on top. The IMDb rating is in black and white, so it fits the look.
 
@@ -86,7 +50,7 @@ Drag either end of the bar to make it wider or narrower, and it stays centred. D
 
 </details>
 
-### Install the KS Theme
+## Install the KS Theme
 
 1. Install [Stremio Kai](https://github.com/allecsc/Stremio-Kai/releases/latest) if you haven't yet, and close it.
 2. [Download this repo](https://github.com/KSilvagnoli/Stremio-Kai_KS_Theme/archive/refs/heads/main.zip) and open the zip.
@@ -98,17 +62,53 @@ Drag either end of the bar to make it wider or narrower, and it stays centred. D
 - **Other work by an actor:** this needs your own free [TMDB](https://www.themoviedb.org/settings/api) key, saved in Kai's settings under Enhanced Metadata. Without one you still get the cast with photos, and a "Search Kai" button for the rest.
 - **Audio track preference:** this is off until you switch it on in `portable_config\script-opts\audio-prefer.conf`, which has ready-made settings for a soundbar and for headphones.
 
-### Made with AI
+## Made with AI
 
 I built this together with AI. The ideas, the decisions and the testing in Kai are mine. Claude wrote the code and these pages. All the credit for Stremio Kai itself goes to [allecsc](https://github.com/allecsc) and its contributors.
 
-### Free, and staying free
+## Free, and staying free
 
 If it made your movie nights better, you can [leave a tip on Ko-fi](https://ko-fi.com/kevinsilvagnoli). It's completely optional. Found something that doesn't work, or have an idea? Leave me a message [on Ko-fi](https://ko-fi.com/kevinsilvagnoli).
 
 ---
 
 *Everything below is Stremio Kai's own description.*
+
+<img height="0" alt="AIO-logo-allecsc" src="https://github.com/user-attachments/assets/4ff6d062-8b2e-4cfe-9d14-358834142c13" />
+<img width="0" alt="Stremio-Kai-v4.0" src="https://github.com/user-attachments/assets/bd873188-cc6b-45c4-bf82-289e17752b00" />
+
+<div align="center">
+<img width="200" alt="Stremio-Kai-v4.0" src="https://github.com/user-attachments/assets/36bc9425-24bc-4334-ac66-9c5645319afc" />
+
+  <h1>Stremio Kai</h1>
+
+  <p><i>A custom Stremio + MPV build that offers premium features and feels amazing—even on modest hardware.</i></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/PLATFORM-WINDOWS-0078d4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Only">
+  <a href="https://github.com/allecsc/Stremio-Kai/releases/latest">
+    <img src="https://img.shields.io/github/v/release/allecsc/Stremio-Kai?label=DOWNLOAD&style=for-the-badge&color=44cc11&logo=github" alt="Download">
+  </a>
+  <a href="https://github.com/allecsc/Stremio-Kai/wiki">
+    <img src="https://img.shields.io/badge/DOCS-WIKI-007ec6?style=for-the-badge&logo=gitbook&logoColor=white" alt="Wiki">
+  </a>
+  <a href="https://github.com/allecsc/Stremio-Kai/issues">
+    <img src="https://img.shields.io/badge/REPORT-ISSUE-e05d44?style=for-the-badge&logo=github&logoColor=white" alt="Report">
+  </a>
+  <img src="https://img.shields.io/github/downloads/allecsc/Stremio-Kai/total?style=for-the-badge&color=6a737d&label=Downloads" alt="Total Downloads">
+</p>
+  
+</div>
+
+---
+
+
+<div align="center">
+  
+  <img width="1920" alt="Main Page" src="https://github.com/user-attachments/assets/66b40b66-9888-42af-95c7-2c0b25e15788" />
+
+</div>
+
 
 <div align="center"><h2>✨ What is Stremio Kai?</h2></div>
 
