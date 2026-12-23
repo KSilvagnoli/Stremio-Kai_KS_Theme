@@ -1,0 +1,292 @@
+/*
+ * KS Theme: navigation. Kai's own side nav, search bar and top-right buttons are
+ * restyled into a floating glass pill plus round glass buttons, so React state,
+ * the selected tab and Kai's keyboard/gamepad navigation keep working. None of
+ * Kai's navigation nodes is hidden or zero-sized.
+ *
+ *   [ search | Home  Discover  Library  Calendar  Add-ons | settings ]
+ *
+ * "search" is Kai's search bar (in the top bar) laid over a slot kept free at the
+ * left end of the pill. The details page has no side nav: 20-nav.js adds a pill.
+ */
+
+html.ks {
+    --ks-tab-w: 108px;
+    --ks-pill-w: calc(var(--ks-tab-w) * 5 + 112px);
+    --ks-pill-top: 17px;
+}
+
+html:not(.ks) .ks-nav { display: none !important; }
+
+/* ---- page area: no sidebar gutter ---- */
+
+html.ks .main-nav-bars-container-wNjS5 .nav-content-container-zl9hQ { left: 0; }
+
+/* ---- the pill ---- */
+
+html.ks .main-nav-bars-container-wNjS5 nav.vertical-nav-bar-container-UPAkA,
+html.ks .ks-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    box-sizing: border-box;
+    height: 54px;
+    min-height: 0;
+    padding: 4px 5px;
+    overflow: visible;
+    border-radius: var(--ks-radius-pill) !important;
+    background: var(--ks-glass-bg) !important;
+    -webkit-backdrop-filter: var(--ks-glass-blur) !important;
+    backdrop-filter: var(--ks-glass-blur) !important;
+    border: var(--ks-glass-border) !important;
+    box-shadow: var(--ks-glass-shadow) !important;
+}
+
+html.ks .main-nav-bars-container-wNjS5 nav.vertical-nav-bar-container-UPAkA {
+    top: var(--ks-pill-top);
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: var(--ks-pill-w);
+    margin: 0 auto;
+    padding-left: 51px;          /* slot for the search button */
+    transform: none !important;  /* Kai slides it off the left edge */
+    transition: none;
+    z-index: 10;
+}
+
+/* Kai's invisible hover strip would still catch the pointer */
+html.ks .vertical-nav-bar-container-UPAkA::before { display: none; }
+
+html.ks .vertical-nav-bar-container-UPAkA a.nav-tab-button-container-dYhs0,
+html.ks .ks-nav a {
+    flex: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--ks-tab-w);
+    height: 44px;
+    min-height: 0;
+    padding: 0;
+    border-radius: var(--ks-radius-pill);
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    color: var(--ks-ink);
+    font: 500 15px/1 var(--ks-font);
+    text-decoration: none;
+    opacity: 1;
+    transform: none !important;
+    transition: background-color var(--ks-dur) var(--ks-ease);
+}
+
+html.ks .vertical-nav-bar-container-UPAkA a.nav-tab-button-container-dYhs0:hover,
+html.ks .vertical-nav-bar-container-UPAkA a.nav-tab-button-container-dYhs0:focus-visible,
+html.ks .ks-nav a:hover { background: var(--ks-fill); }
+
+html.ks .vertical-nav-bar-container-UPAkA a.nav-tab-button-container-dYhs0.selected {
+    background: var(--ks-ink);
+    color: var(--ks-ink-dark);
+    font-weight: 600;
+}
+
+html.ks .vertical-nav-bar-container-UPAkA a.nav-tab-button-container-dYhs0:focus-visible,
+html.ks .ks-nav a:focus-visible {
+    outline: 2px solid var(--ks-ink) !important;
+    outline-offset: 2px;
+}
+
+html.ks .vertical-nav-bar-container-UPAkA .nav-tab-button-container-dYhs0 .icon-TzPrK { display: none; }
+
+html.ks .vertical-nav-bar-container-UPAkA .nav-tab-button-container-dYhs0 .label-BCz2f {
+    opacity: 1 !important;
+    max-width: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0 6px;
+    font-size: 15px;
+    font-weight: inherit;
+    line-height: 1.3;
+    color: inherit !important;
+}
+
+/* English labels that differ from the design (other languages keep their own) */
+html.ks .vertical-nav-bar-container-UPAkA a[title="Board"] .label-BCz2f,
+html.ks .vertical-nav-bar-container-UPAkA a[title="Addons"] .label-BCz2f { font-size: 0; }
+html.ks .vertical-nav-bar-container-UPAkA a[title="Board"] .label-BCz2f::after { content: "Home"; font-size: 15px; }
+html.ks .vertical-nav-bar-container-UPAkA a[title="Addons"] .label-BCz2f::after { content: "Add-ons"; font-size: 15px; }
+
+/* settings: round icon button at the end of the pill */
+html.ks .vertical-nav-bar-container-UPAkA a.nav-tab-button-container-dYhs0[href="#/settings"],
+html.ks .ks-nav a.ks-nav-icon {
+    width: 44px;
+    background: var(--ks-fill);
+}
+html.ks .vertical-nav-bar-container-UPAkA a.nav-tab-button-container-dYhs0[href="#/settings"]:hover { background: var(--ks-fill-strong); }
+html.ks .vertical-nav-bar-container-UPAkA a.nav-tab-button-container-dYhs0.selected[href="#/settings"] { background: var(--ks-ink); }
+html.ks .vertical-nav-bar-container-UPAkA a[href="#/settings"] .label-BCz2f { display: none; }
+html.ks .vertical-nav-bar-container-UPAkA .nav-tab-button-container-dYhs0[href="#/settings"] .icon-TzPrK {
+    display: block;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    color: inherit;
+    opacity: 1;
+}
+
+/* ---- top bar: invisible strip holding logo, search and buttons ---- */
+
+html.ks .main-nav-bars-container-wNjS5 .horizontal-nav-bar-container-Y_zvK {
+    z-index: 11;
+    pointer-events: none;
+    background: transparent;
+}
+html.ks .main-nav-bars-container-wNjS5 .horizontal-nav-bar-container-Y_zvK > * { pointer-events: auto; }
+
+/* not the player's top bar (same component): that one must fade with the player controls */
+html.ks .horizontal-nav-bar-container-Y_zvK:not([class*="nav-bar-layer-"]),
+html.ks body.hero-active .horizontal-nav-bar-container-Y_zvK .buttons-container-Oc5z1,
+html.ks .horizontal-nav-bar-container-Y_zvK:not([class*="nav-bar-layer-"]) .buttons-container-Oc5z1 {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+html.ks .horizontal-nav-bar-container-Y_zvK .buttons-container-Oc5z1 { margin-left: auto; gap: 10px; padding-right: 8px; }
+html.ks body.hero-active .buttons-container-Oc5z1::before { display: none; }
+
+/* ---- round glass buttons: fullscreen, catalogue switch, user menu, back (not the player) ---- */
+
+html.ks :is(.main-nav-bars-container-wNjS5, .metadetails-container-K_Dqa) .horizontal-nav-bar-container-Y_zvK .button-container-xT9_L {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--ks-radius-pill);
+    background: var(--ks-glass-bg) !important;
+    -webkit-backdrop-filter: var(--ks-glass-blur);
+    backdrop-filter: var(--ks-glass-blur);
+    border: var(--ks-glass-border) !important;
+    box-shadow: var(--ks-glass-shadow) !important;
+    opacity: 1;
+}
+/* the user menu opens inside its button: a filter there would stop its glass blurring */
+html.ks :is(.main-nav-bars-container-wNjS5, .metadetails-container-K_Dqa) .horizontal-nav-bar-container-Y_zvK .menu-button-container-DtW4v.active {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+html.ks :is(.main-nav-bars-container-wNjS5, .metadetails-container-K_Dqa) .horizontal-nav-bar-container-Y_zvK .button-container-xT9_L:hover,
+html.ks :is(.main-nav-bars-container-wNjS5, .metadetails-container-K_Dqa) .horizontal-nav-bar-container-Y_zvK .button-container-xT9_L:focus-visible,
+html.ks :is(.main-nav-bars-container-wNjS5, .metadetails-container-K_Dqa) .horizontal-nav-bar-container-Y_zvK .button-container-xT9_L.active {
+    background: rgba(90, 90, 96, 0.7) !important;
+}
+html.ks :is(.main-nav-bars-container-wNjS5, .metadetails-container-K_Dqa) .horizontal-nav-bar-container-Y_zvK .button-container-xT9_L:focus-visible {
+    outline: 2px solid var(--ks-ink) !important;
+}
+html.ks :is(.main-nav-bars-container-wNjS5, .metadetails-container-K_Dqa) .horizontal-nav-bar-container-Y_zvK .button-container-xT9_L .icon-T8MU6 {
+    width: 20px;
+    height: 20px;
+    opacity: 1;
+    filter: none;
+}
+html.ks :is(.main-nav-bars-container-wNjS5, .metadetails-container-K_Dqa) .horizontal-nav-bar-container-Y_zvK .menu-button-container-DtW4v .menu-container-B6cqK { text-align: left; }
+
+html.ks :is(.main-nav-bars-container-wNjS5, .metadetails-container-K_Dqa) .horizontal-nav-bar-container-Y_zvK .logo-container-jteMT .logo-oPx1q {
+    filter: grayscale(1) brightness(1.7) !important;   /* Kai's mark is purple */
+    opacity: 0.6;
+}
+/* Kai pulses the logo with a purple glow when an update is out: keep the pulse, in white */
+html.ks .logo-container-jteMT .logo-oPx1q.update-available { animation-name: ks-logo-pulse; opacity: 0.9; }
+@keyframes ks-logo-pulse {
+    0%, 100% { transform: scale(1.2); filter: grayscale(1) brightness(1.7); }
+    50% { transform: scale(1.3); filter: grayscale(1) brightness(2.2) drop-shadow(0 0 8px rgba(242, 242, 244, 0.6)); }
+}
+
+/* ---- search ---- */
+
+/* browse screens: a round button in the pill's left slot */
+html.ks .main-nav-bars-container-wNjS5 .horizontal-nav-bar-container-Y_zvK .search-bar-container-asfq1:not(.active) {
+    --search-bar-size: 44px;
+    position: absolute;
+    top: calc(var(--ks-pill-top) + 5px);
+    left: calc(50% - var(--ks-pill-w) / 2 + 6px);
+    width: 44px;
+    height: 44px;
+    transform: none !important;  /* Kai parks it above the top edge */
+    transition: background-color var(--ks-dur) var(--ks-ease);
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+html.ks .horizontal-nav-bar-container-Y_zvK .search-bar-container-asfq1::before { display: none; }
+html.ks .main-nav-bars-container-wNjS5 .horizontal-nav-bar-container-Y_zvK .search-bar-container-asfq1:not(.active):hover { background: var(--ks-fill) !important; }
+html.ks .search-bar-container-asfq1:not(.active) .search-input-IQ0ZW { display: none; }
+html.ks .search-bar-container-asfq1:not(.active) .submit-button-container-MImNa {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: var(--ks-radius-pill);
+}
+html.ks .search-bar-container-asfq1:not(.active) .submit-button-container-MImNa .icon-TkvAO {
+    width: 20px;
+    height: 20px;
+    opacity: 1;
+}
+
+/* search page: the pill drops its search slot, the field sits under it */
+html.ks .main-nav-bars-container-wNjS5 .horizontal-nav-bar-container-Y_zvK .search-bar-container-asfq1.active {
+    --search-bar-size: 52px;
+    position: absolute;
+    top: 90px;
+    left: 0;
+    right: 0;
+    width: min(620px, 80%);
+    height: 52px;
+    margin: 0 auto;
+    transform: none !important;
+    background: var(--ks-glass-bg) !important;
+    -webkit-backdrop-filter: var(--ks-glass-blur);
+    backdrop-filter: var(--ks-glass-blur);
+    border: var(--ks-glass-border) !important;
+    box-shadow: var(--ks-glass-shadow) !important;
+}
+/* the history menu inside the field must be able to blur the page */
+html.ks .main-nav-bars-container-wNjS5 .horizontal-nav-bar-container-Y_zvK .search-bar-container-asfq1.active:focus-within {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--ks-glass-dense-bg) !important;
+    border-color: rgba(242, 242, 244, 0.7) !important;
+}
+html.ks .search-bar-container-asfq1.active input:focus-visible { outline: none; }
+
+html.ks .main-nav-bars-container-wNjS5:has(.search-bar-container-asfq1.active) nav.vertical-nav-bar-container-UPAkA {
+    --ks-pill-w: calc(var(--ks-tab-w) * 5 + 66px);
+    padding-left: 5px;
+}
+html.ks .main-nav-bars-container-wNjS5:has(.search-bar-container-asfq1.active) .nav-content-container-zl9hQ { top: 154px; }
+
+/* pages with no global search (Add-ons has its own): no empty slot in the pill */
+html.ks .main-nav-bars-container-wNjS5:not(:has(.horizontal-nav-bar-container-Y_zvK .search-bar-container-asfq1)) nav.vertical-nav-bar-container-UPAkA {
+    --ks-pill-w: calc(var(--ks-tab-w) * 5 + 66px);
+    padding-left: 5px;
+}
+
+/* ---- details page: our own pill (20-nav.js) ---- */
+
+html.ks .ks-nav {
+    position: fixed;
+    top: var(--ks-pill-top);
+    left: calc(50% - var(--ks-pill-w) / 2);
+    width: var(--ks-pill-w);
+    z-index: 5;
+}
+html.ks .ks-nav svg { width: 20px; height: 20px; }
+html.ks .ks-nav a.ks-nav-search { width: 44px; }
+html.ks:has([class*="player-container-"]) .ks-nav { display: none; }
+
+/* ---- smaller windows ---- */
+
+@media (max-width: 1100px) { html.ks { --ks-tab-w: 88px; } }
+@media (max-width: 820px) { html.ks { --ks-tab-w: 72px; } }

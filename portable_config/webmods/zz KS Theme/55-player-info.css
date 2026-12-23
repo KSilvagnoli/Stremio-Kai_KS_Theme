@@ -1,0 +1,79 @@
+/*
+ * KS Theme: player information (top centre clock, top right chips).
+ * The nodes live inside the player's own top bar, so they fade with the controls
+ * (Stremio sets opacity on that bar through the overlayHidden class). See 55-player-info.js.
+ */
+
+html:not(.ks) .ks-player-clock,
+html:not(.ks) .ks-player-chips,
+html:not(.ks) .ks-player-space {
+    display: none !important;
+}
+
+/* Kai's own clock is replaced; its script keeps running on the hidden node */
+html.ks #player-clock-eta {
+    display: none !important;
+}
+
+/* --ks-info-y (centre line of the back button) and --ks-info-right are set by the script */
+html.ks .ks-player-clock,
+html.ks .ks-player-chips {
+    position: absolute;
+    top: var(--ks-info-y, 50%);
+    z-index: 2;
+    margin: 0;
+    overflow: visible; /* Stremio hides overflow on every element, which cuts the shadows */
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-family: var(--ks-font);
+    font-variant-numeric: tabular-nums;
+    color: var(--ks-ink);
+    pointer-events: none;
+}
+
+html.ks .ks-player-clock {
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 1px 14px rgba(0, 0, 0, 0.7);
+}
+
+html.ks .ks-player-chips {
+    right: var(--ks-info-right, 40px);
+    transform: translateY(-50%);
+    gap: 8px;
+}
+
+/* The picture is drawn by mpv underneath the page, so backdrop blur cannot soften it here.
+   The dense fill keeps the text readable over bright scenes. */
+html.ks .ks-player-chips .ks-chip {
+    flex: none;
+    box-sizing: border-box;
+    background: var(--ks-glass-dense-bg) !important;
+}
+
+/* same reason: keeps the tail of the "y" in "Dolby" */
+html.ks .ks-player-chips .ks-chip,
+html.ks .ks-player-chips .ks-chip > * {
+    overflow: visible;
+}
+
+html.ks .ks-player-chips .ks-chip b {
+    font-weight: 700;
+}
+
+html.ks .ks-player-clock[hidden],
+html.ks .ks-player-chips [hidden] {
+    display: none !important;
+}
+
+/* keeps a long title clear of the clock; invisible and click-through */
+html.ks .ks-player-space {
+    flex: 0 0 var(--ks-info-space, 0px);
+    height: 1px;
+    pointer-events: none;
+}

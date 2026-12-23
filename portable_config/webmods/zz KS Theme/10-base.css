@@ -1,0 +1,312 @@
+/*
+ * KS Theme: global base look. Font, black background, neutral accent, glass panels,
+ * scrollbars, focus ring, and a clean pass over Settings, Add-ons and Calendar.
+ *
+ * The page is made black only through the colour variables. There is deliberately
+ * no html/body background rule, so the player's transparency over mpv is untouched.
+ */
+
+/* ---- colour variables (Stremio + Kai) ---- */
+
+html.ks {
+    /* !important: Kai's OLED script sets the first two inline on <html> */
+    --primary-background-color: #000000 !important;
+    --secondary-background-color: #000000 !important;
+    --modal-background-color: #161619 !important;
+    --primary-foreground-color: #f2f2f4 !important;
+    --secondary-foreground-color: #111113 !important;
+    --primary-accent-color: #f2f2f4 !important;
+    /* used as a fill behind light text, so it is a soft white, not ink */
+    --secondary-accent-color: rgba(255, 255, 255, 0.18) !important;
+    --tertiary-accent-color: #f2f2f4 !important;
+    --quaternary-accent-color: rgba(255, 255, 255, 0.2) !important;
+    --overlay-color: rgba(255, 255, 255, 0.08) !important;
+    /* never "none": Kai writes box-shadow: a, var(--outer-glow) */
+    --outer-glow: 0 0 0 0 transparent !important;
+    --outer-glow-color: transparent !important;
+    --background: var(--ks-glass-bg) !important;
+    --accent: rgba(255, 255, 255, 0.16) !important;
+    --box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 6px 20px rgba(0, 0, 0, 0.25) !important;
+    --backdrop-filter: var(--ks-glass-blur) !important;
+    /* only ever used as "filter:"; none also keeps panels able to blur behind */
+    --shadow: none !important;
+    --border-radius: 14px !important;
+}
+
+/* ---- type ---- */
+
+html.ks,
+html.ks body,
+html.ks body *:not(kbd):not(code):not(pre):not(.kai-settings-input) {
+    font-family: var(--ks-font) !important;
+}
+
+html.ks body { color: var(--ks-ink); }
+
+/* text that Kai colours with --accent would be nearly invisible */
+html.ks .spec-director { color: var(--ks-dim) !important; }
+
+/* ---- focus ring ---- */
+
+html.ks .button-container-zVLH6,
+html.ks .button-container-xT9_L { outline-color: var(--ks-ink); }
+
+html.ks :focus-visible {
+    outline: 2px solid var(--ks-ink);
+    outline-offset: 2px;
+}
+
+/* ---- scrollbars ---- */
+
+html.ks ::-webkit-scrollbar { width: 8px; height: 8px; }
+html.ks ::-webkit-scrollbar-track { background: transparent; }
+html.ks ::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+}
+html.ks ::-webkit-scrollbar-thumb:hover { background-color: rgba(255, 255, 255, 0.34); }
+
+/* ---- floating panels become glass ---- */
+
+html.ks .label-container-XOyzm .menu-container-B6cqK,
+html.ks [class*="dropdown-MWaxp"],
+html.ks .multiselect-container-w0c9l .menu-container-B6cqK,
+html.ks .multiselect-menu-qMdaj .menu-container-B6cqK,
+html.ks .menu-label-container-ChuX8 .menu-container-B6cqK,
+html.ks [class*="context-menu-content-"],
+html.ks .search-bar-container-asfq1 .menu-container-GcXNG,
+html.ks .modal-dialog-container-DZMKq,
+html.ks .dialog-container-S5c_E,
+html.ks .toast-item-container-nG0uk,
+html.ks .kai-settings-menu,
+html.ks body #app .tooltip-container-Qpse8 {
+    background: var(--ks-glass-dense-bg) !important;
+    -webkit-backdrop-filter: var(--ks-glass-blur) !important;
+    backdrop-filter: var(--ks-glass-blur) !important;
+    border: var(--ks-glass-border) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--ks-glass-shadow) !important;
+    filter: none !important;
+}
+
+/* one layer of glass only: the inner list of a panel is clear */
+html.ks .menu-container-B6cqK [class*="dropdown-container-"],
+html.ks .menu-container-B6cqK .nav-menu-container-Pl25j,
+html.ks .menu-container-B6cqK .menu-container-qiz0X,
+html.ks .modal-dialog-container-DZMKq [class*="dialog-container-"] {
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    filter: none !important;
+}
+
+html.ks .menu-container-B6cqK .option-container-mO9yW,
+html.ks .nav-menu-option-container-Qj9Xh,
+html.ks .kai-settings-menu [class*="option-"] { border-radius: 12px; }
+
+html.ks .menu-container-B6cqK .option-container-mO9yW:hover,
+html.ks .menu-container-B6cqK .option-container-mO9yW:focus-visible,
+html.ks .nav-menu-option-container-Qj9Xh:hover { background-color: var(--ks-fill) !important; }
+
+html.ks .menu-container-B6cqK .option-container-mO9yW.selected,
+html.ks .menu-container-qiz0X .option-container-mO9yW.selected {
+    background-color: var(--ks-fill-strong) !important;
+}
+
+/* small "selected" dots */
+html.ks .option-container-mO9yW .icon-jg2il,
+html.ks .option-container-mO9yW .index-icon-kSIHG,
+html.ks .option-COcvW .icon-DebLV,
+html.ks .variant-option-t7_LA .icon-I1Ruh,
+html.ks .option-HcOSE .icon-I_g2q,
+html.ks .option-_O96j .icon-kqaPF { background-color: var(--ks-ink) !important; }
+
+/* search results / history */
+html.ks .search-bar-container-asfq1 .menu-container-GcXNG .items-P1xS5 .item-TgYCX {
+    border: 0 !important;
+    border-radius: 12px;
+    box-shadow: none !important;
+}
+html.ks .search-bar-container-asfq1 .menu-container-GcXNG .items-P1xS5 .item-TgYCX:hover,
+html.ks .search-bar-container-asfq1 .menu-container-GcXNG .items-P1xS5 .item-TgYCX:focus-visible {
+    background-color: var(--ks-fill) !important;
+    color: var(--ks-ink);
+}
+
+/* ---- controls whose fill is now ink need dark content ---- */
+
+html.ks .button-container-PmUa2,
+html.ks .cell-l3eWl.today-G8kuO .heading-TYXvp .day-nttmc,
+html.ks .item-PwXPg.today-JJfHO .heading-aqSxF,
+html.ks .item-PwXPg.today-JJfHO .heading-aqSxF *,
+html.ks .checkbox-_AF32 .checkbox-container-O5cy3.checked-cf9YT,
+html.ks .checkbox-_AF32 .checkbox-container-O5cy3.checked-cf9YT *,
+html.ks .meta-item-container-Tj0Ib .poster-container-qkw48 .watched-icon-layer-bi3DO *,
+html.ks .next-video-popup-container-H4wnL .button-container-i4F7t.play-button-Dluk6,
+html.ks .next-video-popup-container-H4wnL .button-container-i4F7t.play-button-Dluk6 * {
+    color: var(--ks-ink-dark) !important;
+}
+
+/* the "+1" new-videos badge sits on an ink card */
+html.ks .meta-item-container-Tj0Ib .poster-container-qkw48 .new-videos-cwuD9 .layer-dQmEe .label-ZZ2m7 {
+    color: var(--ks-ink-dark) !important;
+}
+
+/* ---- dropdown triggers, chips, toggles ---- */
+
+html.ks .label-container-dhjQS,
+html.ks .multiselect-button-XXdgA,
+html.ks .chip-L3r9A {
+    border: 1px solid var(--ks-hairline) !important;
+    border-radius: var(--ks-radius-pill) !important;
+    background-color: var(--ks-fill-soft) !important;
+    box-shadow: none !important;
+}
+html.ks .label-container-dhjQS:hover,
+html.ks .chip-L3r9A:not(.active-jnhyP) { color: var(--ks-ink); opacity: 1; }
+html.ks .chip-L3r9A:not(.active-jnhyP) * { color: var(--ks-dim); opacity: 1; }
+html.ks .chip-L3r9A:hover { background-color: var(--ks-fill-strong) !important; }
+
+html.ks .chip-L3r9A.active-jnhyP {
+    background-color: var(--ks-ink) !important;
+    border-color: var(--ks-ink) !important;
+}
+html.ks .chip-L3r9A.active-jnhyP,
+html.ks .chip-L3r9A.active-jnhyP * { color: var(--ks-ink-dark) !important; opacity: 1; }
+
+html.ks .toggle-container-lZfHP .toggle-toOWM {
+    border: 1px solid var(--ks-hairline) !important;
+    box-shadow: none !important;
+}
+html.ks .toggle-container-lZfHP.checked .toggle-toOWM { background-color: var(--ks-ink) !important; }
+html.ks .toggle-container-lZfHP.checked .toggle-toOWM::before { background-color: var(--ks-ink-dark) !important; }
+
+/* ---- Settings ---- */
+
+html.ks .side-menu-container-NG17D .side-menu-button-vbkJ1 {
+    border: 0 !important;
+    border-radius: var(--ks-radius-pill);
+    box-shadow: none !important;
+    background-color: transparent;
+    color: var(--ks-dim);
+    opacity: 1;
+}
+html.ks .side-menu-container-NG17D .side-menu-button-vbkJ1:hover { background-color: var(--ks-fill-soft) !important; }
+html.ks .side-menu-container-NG17D .side-menu-button-vbkJ1.selected-yhdng,
+html.ks .side-menu-container-NG17D .side-menu-button-vbkJ1.selected-yhdng:hover,
+html.ks .side-menu-container-NG17D .side-menu-button-vbkJ1.selected-yhdng:active {
+    background-color: var(--ks-ink) !important;
+    color: var(--ks-ink-dark) !important;
+    opacity: 1;
+    font-weight: 600;
+}
+
+html.ks .settings-container-b0DCu .option-input-container-NPgpT.button-container-ENMae,
+html.ks .settings-container-b0DCu .option-input-container-NPgpT.color-input-container-WclA_ {
+    border: 1px solid var(--ks-hairline) !important;
+    box-shadow: none !important;
+}
+html.ks .kai-settings-input,
+html.ks .custom-input-row .option-input-container-NPgpT {
+    background: var(--ks-fill-soft);
+    border: 1px solid var(--ks-hairline);
+    box-shadow: none;
+}
+html.ks .kai-settings-input:focus {
+    border-color: var(--ks-ink);
+    box-shadow: none;
+}
+
+/* ---- Add-ons ---- */
+
+html.ks .addon-container-lC5KN {
+    border-radius: var(--ks-radius-panel);
+    background-color: var(--ks-fill-soft);
+    border-color: transparent;
+}
+html.ks .addon-container-lC5KN:hover { background-color: rgba(255, 255, 255, 0.11); }
+
+html.ks .addon-container-lC5KN .buttons-container-g0xXr .configure-button-container-VwVAQ,
+html.ks .addon-container-lC5KN .buttons-container-g0xXr .uninstall-button-container-oV4Yo,
+html.ks .addon-details-modal-container-aBFaQ .cancel-button-zuUX6,
+html.ks .action-button-eprQG {
+    background: var(--ks-fill) !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--ks-radius-pill);
+    box-shadow: none !important;
+}
+html.ks .addon-container-lC5KN .buttons-container-g0xXr .configure-button-container-VwVAQ:hover,
+html.ks .addon-container-lC5KN .buttons-container-g0xXr .uninstall-button-container-oV4Yo:hover,
+html.ks .action-button-eprQG:hover {
+    background: var(--ks-fill-strong) !important;
+    border-color: var(--ks-ink) !important;
+}
+
+/* primary actions are ink pills */
+html.ks .addons-container-ogGYu .selectable-inputs-container-tUul1 .add-button-container-SkafT,
+html.ks .addon-container-lC5KN .buttons-container-g0xXr .install-button-container-yfcq5,
+html.ks .streams-list-container-xYMJo .install-button-container-Q60yJ,
+html.ks .share-prompt-container-EXOaj .copy-button-XmXGg,
+html.ks .wrapper-FMNA6 .footer-jhua_ .add-url-YoBI2 {
+    background: var(--ks-ink) !important;
+    border: 0 !important;
+    border-radius: var(--ks-radius-pill);
+    box-shadow: none !important;
+}
+html.ks .addons-container-ogGYu .selectable-inputs-container-tUul1 .add-button-container-SkafT *,
+html.ks .addon-container-lC5KN .buttons-container-g0xXr .install-button-container-yfcq5 *,
+html.ks .streams-list-container-xYMJo .install-button-container-Q60yJ *,
+html.ks .share-prompt-container-EXOaj .copy-button-XmXGg *,
+html.ks .wrapper-FMNA6 .footer-jhua_ .add-url-YoBI2 * { color: var(--ks-ink-dark) !important; }
+
+html.ks .addons-container-ogGYu [class*="search-bar-"] {
+    border-radius: var(--ks-radius-pill);
+    border: 1px solid var(--ks-hairline);
+}
+
+/* ---- Calendar ---- */
+
+html.ks .selector-uRGQ6 .prev-__2gh,
+html.ks .selector-uRGQ6 .next-t6hvT {
+    border: 1px solid var(--ks-hairline) !important;
+    background-color: var(--ks-fill-soft);
+    box-shadow: none !important;
+}
+html.ks .selector-uRGQ6 .prev-__2gh:hover,
+html.ks .selector-uRGQ6 .next-t6hvT:hover { background-color: var(--ks-fill-strong); }
+
+html.ks .cell-l3eWl,
+html.ks .item-PwXPg { box-shadow: none !important; }
+html.ks .item-PwXPg {
+    border-radius: var(--ks-radius-row);
+    background-color: var(--ks-fill-soft);
+}
+html.ks .cell-l3eWl:not(.active-KC8sV):hover,
+html.ks .item-PwXPg:not(.active-ymNy0):hover { border-color: var(--ks-hairline) !important; }
+html.ks .cell-l3eWl.active-KC8sV,
+html.ks .item-PwXPg.active-ymNy0 {
+    border-color: rgba(242, 242, 244, 0.7) !important;
+    box-shadow: none !important;
+}
+html.ks .cell-l3eWl .items-ZZ9Jt .item-qsUNQ .icon-F3Uu8,
+html.ks .item-PwXPg .body-pUnX4 .video-XnjiE .icon-bz23A {
+    background-color: var(--ks-glass-dense-bg) !important;
+    box-shadow: none;
+    filter: none;
+}
+
+html.ks .side-menu-container-NG17D .side-menu-button-vbkJ1:not(.selected-yhdng) * { color: var(--ks-dim); opacity: 1; }
+
+/* open lists over busy artwork: nearly solid, so text stays readable even where the blur cannot apply */
+html.ks [class*="dropdown-MWaxp"],
+html.ks .menu-label-container-ChuX8 .menu-container-B6cqK { background: rgba(24, 24, 28, 0.95) !important; }
+
+html.ks .side-menu-container-NG17D .side-menu-button-vbkJ1:not(.selected-yhdng),
+html.ks .side-menu-container-NG17D .side-menu-button-vbkJ1:not(.selected-yhdng) * {
+    color: var(--ks-dim) !important;
+    opacity: 1 !important;
+}
+
+html.ks .side-menu-container-NG17D .version-info-label-uMkm7 { color: var(--ks-dim) !important; opacity: 1 !important; }

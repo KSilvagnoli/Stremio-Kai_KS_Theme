@@ -1,0 +1,750 @@
+/*
+ * KS Theme: player transport bar, player menus, title area.
+ * Glass here is the dense kind: in the real app the video is drawn by mpv behind the
+ * page, so backdrop-filter cannot blur it and the fill alone has to carry the contrast.
+ * No opacity is set on the player layers, so Stremio's overlayHidden fade keeps working.
+ */
+
+html.ks .player-container-wIELK {
+    font-family: var(--ks-font) !important;
+}
+
+/* ======================= transport bar ======================= */
+
+/* Compact, centred bar: about half the screen on a 16:9 display, capped on ultrawide. */
+html.ks .player-container-wIELK {
+    /* --ks-bar-w-user is set by 50-player.js when the bar has been resized by its side grips */
+    --ks-bar-w: min(max(var(--ks-bar-w-user, clamp(880px, 54vw, 1180px)), 520px), calc(100vw - 80px));
+    --ks-bar-side: calc((100vw - var(--ks-bar-w)) / 2);
+}
+
+html.ks .player-container-wIELK .layer-qalDW.control-bar-layer-m2jto.control-bar-container-xsWA7 {
+    left: var(--ks-bar-side) !important;
+    right: var(--ks-bar-side) !important;
+    width: auto !important;
+    bottom: 36px !important;
+    padding: 18px 22px 12px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-radius: 28px !important;
+    background: var(--ks-glass-dense-bg) !important;
+    -webkit-backdrop-filter: var(--ks-glass-blur);
+    backdrop-filter: var(--ks-glass-blur);
+    border: var(--ks-glass-border) !important;
+    box-shadow: var(--ks-glass-shadow) !important;
+    color: var(--ks-ink);
+}
+
+/* the full-width bottom shade goes */
+html.ks .player-container-wIELK .layer-qalDW.control-bar-layer-m2jto::before {
+    content: none !important;
+}
+
+/* ---- scrubber ---- */
+html.ks .control-bar-container-xsWA7 .seek-bar-container-JGGTa {
+    --track-size: 6px;
+    --thumb-size: 16px;
+    height: 28px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html.ks .control-bar-container-xsWA7 .seek-bar-container-JGGTa .label-QFbsS {
+    width: auto !important;
+    min-width: 66px;
+    direction: ltr !important;
+    text-align: center;
+    font: 500 14px/28px var(--ks-font) !important;
+    font-variant-numeric: tabular-nums;
+    color: var(--ks-ink) !important;
+}
+
+html.ks .control-bar-container-xsWA7 .seek-bar-container-JGGTa > .button-container-zVLH6 {
+    border-radius: var(--ks-radius-pill) !important;
+}
+
+html.ks .control-bar-container-xsWA7 .seek-bar-container-JGGTa .slider-container-nJz5F {
+    margin: 0 14px !important;
+}
+
+html.ks .control-bar-container-xsWA7 .slider-container-nJz5F .track-gItfW:not([class*="audio-boost"]) {
+    background: rgba(255, 255, 255, 0.22) !important;
+    opacity: 1 !important;
+}
+
+html.ks .control-bar-container-xsWA7 .slider-container-nJz5F .track-before-kJzIb {
+    background: rgba(255, 255, 255, 0.28) !important;
+}
+
+html.ks .control-bar-container-xsWA7 .slider-container-nJz5F .track-after-pUXC0:not([class*="audio-boost"]) {
+    background: var(--ks-ink) !important;
+}
+
+html.ks .control-bar-container-xsWA7 .slider-container-nJz5F .thumb-PiTF5 {
+    background: var(--ks-ink) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+    filter: none !important;
+}
+
+html.ks .control-bar-container-xsWA7 .slider-container-nJz5F .thumb-PiTF5::after {
+    content: none !important;
+}
+
+/* ---- buttons row ---- */
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU {
+    position: relative !important;
+    min-height: 56px;
+    padding: 0 !important;
+    gap: 6px;
+}
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU .control-bar-button-FQUsj,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU .control-bar-buttons-menu-button-h0MWd {
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    justify-content: center;
+    align-items: center;
+    border: 0 !important;
+    border-radius: var(--ks-radius-pill) !important;
+    background: transparent;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    color: var(--ks-ink);
+    cursor: pointer;
+    transition: background-color var(--ks-dur) var(--ks-ease), color var(--ks-dur) var(--ks-ease), transform var(--ks-dur) var(--ks-ease);
+}
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU .control-bar-button-FQUsj svg,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU .control-bar-buttons-menu-button-h0MWd svg {
+    width: 22px !important;
+    height: 22px !important;
+    color: inherit !important;
+    filter: none !important;
+}
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU .control-bar-button-FQUsj.disabled {
+    opacity: 0.4;
+}
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-menu-container-M6L0_ {
+    align-items: center;
+    gap: 4px;
+}
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU .control-bar-button-FQUsj:not(.disabled):hover,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-menu-button-h0MWd:hover {
+    background-color: var(--ks-fill);
+}
+
+html.ks .control-bar-container-xsWA7 .button-container-zVLH6:focus-visible {
+    background-color: var(--ks-fill-strong);
+    border: 0 !important;
+    outline: 2px solid var(--ks-ink) !important;
+    outline-offset: -2px;
+}
+
+/* play / pause: larger ink circle in the middle. It stays first in the DOM. */
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU > .control-bar-button-FQUsj:first-child {
+    position: absolute !important;
+    left: 50%;
+    top: 50%;
+    width: 56px !important;
+    height: 56px !important;
+    transform: translate(-50%, -50%);
+    background: var(--ks-ink) !important;
+    color: var(--ks-ink-dark) !important;
+}
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU > .control-bar-button-FQUsj:first-child:hover {
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU > .control-bar-button-FQUsj:first-child::before {
+    width: 26px;
+    height: 26px;
+}
+
+/* "next video", present for series only: just right of play */
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU > .control-bar-button-FQUsj:has(path[d^="M120.89 119.2"]) {
+    position: absolute !important;
+    left: calc(50% + 40px);
+    top: calc(50% - 22px);
+}
+
+@media (max-width: 800px) {
+    html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU > .control-bar-button-FQUsj:first-child,
+    html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU > .control-bar-button-FQUsj:has(path[d^="M120.89 119.2"]) {
+        position: static !important;
+        transform: none;
+        flex: none;
+    }
+}
+
+/* ---- volume ---- */
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU .volume-slider-G_xAt {
+    --track-size: 4px;
+    --thumb-size: 12px;
+    flex: 0 1 96px !important;
+    height: 44px !important;
+    margin: 0 8px 0 2px !important;
+}
+
+html.ks .control-bar-container-xsWA7 .volume-slider-G_xAt .thumb-PiTF5 {
+    opacity: 0;
+    transition: opacity var(--ks-dur) var(--ks-ease);
+}
+
+html.ks .control-bar-container-xsWA7 .volume-slider-G_xAt:hover .thumb-PiTF5,
+html.ks .control-bar-container-xsWA7 .volume-slider-G_xAt.active .thumb-PiTF5 {
+    opacity: 1;
+}
+
+/* ---- seek-bar hover time (Kai's #timeline-tooltip) ---- */
+html.ks #timeline-tooltip {
+    margin-top: -8px;
+    padding: 8px 12px;
+    font: 600 13px/1 var(--ks-font) !important;
+    font-variant-numeric: tabular-nums;
+    color: var(--ks-ink) !important;
+    background: var(--ks-glass-dense-bg) !important;
+    -webkit-backdrop-filter: var(--ks-glass-blur) !important;
+    backdrop-filter: var(--ks-glass-blur) !important;
+    border: var(--ks-glass-border) !important;
+    box-shadow: var(--ks-glass-shadow) !important;
+    filter: none !important;
+    text-shadow: none !important;
+}
+
+html:not(.ks) #ks-cast-button {
+    display: none !important;
+}
+
+/* ======================= title area (top left) ======================= */
+
+/* soft top scrim instead of the hard black glow */
+html.ks .player-container-wIELK .layer-qalDW.nav-bar-layer-r9HT5::before {
+    height: 180px;
+    box-shadow: none !important;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+    pointer-events: none;
+}
+
+html.ks .player-container-wIELK .nav-bar-layer-r9HT5 .back-button-container-lDB1N {
+    position: relative;
+    top: 6px;
+    flex: none;
+    width: 44px !important;
+    height: 44px !important;
+    margin: 0 0 0 40px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--ks-radius-pill) !important;
+    background: var(--ks-glass-dense-bg) !important;
+    -webkit-backdrop-filter: var(--ks-glass-blur) !important;
+    backdrop-filter: var(--ks-glass-blur) !important;
+    border: var(--ks-glass-border) !important;
+    box-shadow: var(--ks-glass-shadow) !important;
+    transition: background-color var(--ks-dur) var(--ks-ease), transform var(--ks-dur) var(--ks-ease);
+}
+
+html.ks .player-container-wIELK .nav-bar-layer-r9HT5 .back-button-container-lDB1N:hover,
+html.ks .player-container-wIELK .nav-bar-layer-r9HT5 .back-button-container-lDB1N:focus-visible {
+    background: rgba(70, 70, 76, 0.85) !important;
+    border: var(--ks-glass-border) !important;
+    box-shadow: var(--ks-glass-shadow) !important;
+    transform: scale(1.06);
+}
+
+html.ks .player-container-wIELK .nav-bar-layer-r9HT5 .back-button-container-lDB1N:focus-visible {
+    outline: 2px solid var(--ks-ink) !important;
+    outline-offset: 2px;
+}
+
+html.ks .player-container-wIELK .nav-bar-layer-r9HT5 .back-button-container-lDB1N svg {
+    display: none !important;
+}
+
+html.ks .player-container-wIELK .nav-bar-layer-r9HT5 .back-button-container-lDB1N::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: var(--ks-ink);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html.ks .player-container-wIELK .nav-bar-layer-r9HT5 .title-DGh6h {
+    position: relative;
+    top: 6px;
+    flex: 1 1 0 !important;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 14px !important;
+    font: 600 20px/1.3 var(--ks-font) !important;
+    letter-spacing: 0 !important;
+    color: var(--ks-ink) !important;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- fullscreen button (top right): same glass circle and centre line as back ---- */
+html.ks .player-container-wIELK .nav-bar-layer-r9HT5 .buttons-container-Oc5z1 {
+    flex: none;
+    margin: 0 25px 0 0 !important;   /* plus the bar's own 15px: 40px from the edge, like back */
+    padding: 0 !important;
+}
+
+html.ks .player-container-wIELK .nav-bar-layer-r9HT5 .buttons-container-Oc5z1 .button-container-xT9_L {
+    position: relative;
+    top: 6px;
+    width: 44px !important;
+    height: 44px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1 !important;
+    border-radius: var(--ks-radius-pill) !important;
+    background: var(--ks-glass-dense-bg) !important;
+    -webkit-backdrop-filter: var(--ks-glass-blur) !important;
+    backdrop-filter: var(--ks-glass-blur) !important;
+    border: var(--ks-glass-border) !important;
+    box-shadow: var(--ks-glass-shadow) !important;
+    transition: background-color var(--ks-dur) var(--ks-ease), transform var(--ks-dur) var(--ks-ease);
+}
+
+html.ks .player-container-wIELK .nav-bar-layer-r9HT5 .buttons-container-Oc5z1 .button-container-xT9_L:is(:hover, :focus-visible) {
+    background: rgba(70, 70, 76, 0.85) !important;
+    transform: scale(1.06);
+}
+
+html.ks .player-container-wIELK .nav-bar-layer-r9HT5 .buttons-container-Oc5z1 .button-container-xT9_L:focus-visible {
+    outline: 2px solid var(--ks-ink) !important;
+    outline-offset: 2px;
+}
+
+html.ks .player-container-wIELK .nav-bar-layer-r9HT5 .buttons-container-Oc5z1 .icon-T8MU6 {
+    width: 20px !important;
+    height: 20px !important;
+    color: var(--ks-ink) !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+html.ks .player-container-wIELK .nav-bar-layer-r9HT5 .back-button-container-lDB1N { opacity: 1 !important; }
+
+/* ---- side drawer button ---- */
+html.ks .player-container-wIELK .layer-qalDW.side-drawer-button-layer-RrB8k.side-drawer-button-lVLKS {
+    right: 20px !important;
+    width: 48px !important;
+    height: 48px !important;
+    padding: 0 !important;
+    justify-content: center;
+    border-radius: var(--ks-radius-pill) !important;
+    background: var(--ks-glass-dense-bg) !important;
+    -webkit-backdrop-filter: var(--ks-glass-blur) !important;
+    backdrop-filter: var(--ks-glass-blur) !important;
+    border: var(--ks-glass-border) !important;
+    box-shadow: var(--ks-glass-shadow) !important;
+}
+
+html.ks .player-container-wIELK .side-drawer-button-lVLKS .icon-g5Oo_ {
+    width: 20px !important;
+    height: 20px !important;
+    color: var(--ks-ink) !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+html.ks .player-container-wIELK .side-drawer-r9EuA {
+    background: var(--ks-glass-dense-bg) !important;
+    -webkit-backdrop-filter: var(--ks-glass-blur);
+    backdrop-filter: var(--ks-glass-blur);
+    border: 0 !important;
+    border-left: var(--ks-glass-border) !important;
+    box-shadow: var(--ks-glass-shadow) !important;
+    filter: none !important;
+}
+
+/* ======================= menus ======================= */
+
+html.ks .player-container-wIELK .layer-qalDW.menu-layer-HZFG9 {
+    right: var(--ks-bar-side) !important;
+    bottom: 174px !important;
+    /* tall enough for a long track list on a small window: it may reach up over the info chips */
+    max-height: calc(100% - 198px) !important;
+    max-width: calc(100% - 80px) !important;
+    border-radius: 24px !important;
+    background: var(--ks-glass-dense-bg) !important;
+    -webkit-backdrop-filter: var(--ks-glass-blur);
+    backdrop-filter: var(--ks-glass-blur);
+    border: var(--ks-glass-border) !important;
+    box-shadow: var(--ks-glass-shadow) !important;
+    filter: none !important;
+    color: var(--ks-ink);
+    overflow: hidden;
+}
+
+/* the side-drawer button would sit on top of an open menu or the cast panel */
+html.ks .player-container-wIELK:has(#ks-cast-button[aria-pressed="true"]) .side-drawer-button-layer-RrB8k,
+html.ks .player-container-wIELK:has(.menu-layer-HZFG9) .side-drawer-button-layer-RrB8k {
+    visibility: hidden;
+}
+
+/* panel headings */
+html.ks .menu-layer-HZFG9 :is(.header-yT4vp, .title-Hu2Dm, .languages-header-jGNcK, .variants-header-TsVSR, .settings-header-eaWnm) {
+    padding: 18px 22px 10px !important;
+    font: 600 15px/1.3 var(--ks-font) !important;
+    color: var(--ks-ink) !important;
+}
+
+html.ks .menu-layer-HZFG9 :is(.list-lt_h8, .options-container-DNn3D, .languages-list-sxIwI, .variants-list-yZo6B) {
+    padding: 0 8px 8px !important;
+    gap: 2px !important;
+}
+
+/* rows */
+html.ks .menu-layer-HZFG9 .button-container-zVLH6:is(.option-COcvW, .option-GcPlB, .language-option-O1Yr9, .variant-option-t7_LA, .option-container-m_jZq) {
+    height: auto !important;
+    min-height: 44px;
+    padding: 6px 14px !important;
+    margin: 0 0 2px !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    background: transparent;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    cursor: pointer;
+}
+
+html.ks .menu-layer-HZFG9 .button-container-zVLH6:is(.option-COcvW, .variant-option-t7_LA) {
+    min-height: 58px;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+}
+
+html.ks .menu-layer-HZFG9 .button-container-zVLH6:is(.option-COcvW, .option-GcPlB, .language-option-O1Yr9, .variant-option-t7_LA, .option-container-m_jZq):hover {
+    background: var(--ks-fill-soft) !important;
+}
+
+html.ks .menu-layer-HZFG9 .button-container-zVLH6.selected:is(.option-COcvW, .option-GcPlB, .language-option-O1Yr9, .variant-option-t7_LA) {
+    background: var(--ks-fill) !important;
+}
+
+html.ks .menu-layer-HZFG9 .button-container-zVLH6:focus-visible {
+    background: var(--ks-fill-strong) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 2px solid var(--ks-ink) !important;
+    outline-offset: -2px;
+}
+
+html.ks .menu-layer-HZFG9 :is(.lang-EXxoG, .language-label-FjjqA, .variant-label-opjnP, .label-FEOiu, .label-cmqqu) {
+    font: 600 15px/1.35 var(--ks-font) !important;
+    color: var(--ks-ink) !important;
+}
+
+html.ks .menu-layer-HZFG9 .variant-origin-SVnd1 {
+    font-size: 13px !important;
+    color: var(--ks-dim) !important;
+}
+
+/* the audio-menu mod's second line: same family colours, our ink and dim */
+html.ks .menu-layer-HZFG9 .ks-audio-line {
+    font-size: 13px;
+    color: var(--ks-dim);
+}
+html.ks .menu-layer-HZFG9 .ks-audio-ch { color: var(--ks-ink); }
+html.ks .menu-layer-HZFG9 .ks-audio-fmt:not([data-family="dolby"]):not([data-family="dts"]) { color: var(--ks-ink); }
+
+/* selected mark: an ink check instead of the coloured dot */
+html.ks .menu-layer-HZFG9 .button-container-zVLH6 > :is(.icon-DebLV, .icon-I1Ruh, .icon-kqaPF) {
+    flex: none;
+    width: 18px !important;
+    height: 18px !important;
+    margin-left: 10px;
+    border-radius: 0 !important;
+    background: var(--ks-ink) !important;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html.ks .menu-layer-HZFG9 .option-GcPlB:not(.selected) > .icon-kqaPF {
+    visibility: hidden;
+}
+
+html.ks .menu-layer-HZFG9 .option-container-m_jZq .icon-krR0X {
+    color: var(--ks-ink) !important;
+}
+
+html.ks .menu-layer-HZFG9.options-menu-container-qlzLt {
+    width: 18rem;
+    padding: 8px !important;
+}
+
+/* subtitles: hairlines between the three columns, soft steppers */
+html.ks .menu-layer-HZFG9 :is(.variants-container-XglzH, .subtitles-settings-container-LhRGS) {
+    border-left: 1px solid var(--ks-hairline);
+}
+
+html.ks .menu-layer-HZFG9 .discrete-input-container-CMThy .header-n0jWL {
+    font-size: 13px;
+    color: var(--ks-ink) !important;
+    opacity: 0.7;
+}
+
+html.ks .menu-layer-HZFG9 .discrete-input-container-CMThy .input-container-TNuI2 {
+    background: var(--ks-fill-soft) !important;
+    border-radius: var(--ks-radius-pill);
+}
+
+html.ks .menu-layer-HZFG9 .discrete-input-container-CMThy .input-container-TNuI2 .button-container-zVLH6 {
+    width: 40px !important;
+    height: 40px !important;
+    padding: 12px !important;
+    border: 0 !important;
+    border-radius: var(--ks-radius-pill) !important;
+    background: var(--ks-fill-soft) !important;
+}
+
+html.ks .menu-layer-HZFG9 .discrete-input-container-CMThy .input-container-TNuI2 .button-container-zVLH6:hover {
+    background: var(--ks-fill-strong) !important;
+}
+
+html.ks .menu-layer-HZFG9 .option-label-tjeeT {
+    font-variant-numeric: tabular-nums;
+    color: var(--ks-ink) !important;
+}
+
+/* ======================= buffering, volume OSD, next video ======================= */
+
+/* Stremio's pulsing title logo stays; a thin ink ring turns under it */
+html.ks .player-container-wIELK .buffering-loader-container-P7S0m {
+    flex-direction: column;
+    gap: 36px;
+}
+
+html.ks .player-container-wIELK .buffering-loader-container-P7S0m::after {
+    content: "";
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 3px solid rgba(242, 242, 244, 0.25);
+    border-top-color: var(--ks-ink);
+    background: var(--ks-glass-dense-bg);
+    box-shadow: 0 0 0 10px var(--ks-glass-dense-bg);
+    animation: ks-spin 0.9s linear infinite;
+}
+
+@keyframes ks-spin {
+    to { transform: rotate(360deg); }
+}
+
+html.ks .player-container-wIELK .volume-change-indicator-EWypD {
+    padding: 20px 26px !important;
+    gap: 14px;
+    border-radius: var(--ks-radius-panel) !important;
+    background: var(--ks-glass-dense-bg) !important;
+    -webkit-backdrop-filter: var(--ks-glass-blur);
+    backdrop-filter: var(--ks-glass-blur);
+    border: var(--ks-glass-border) !important;
+    box-shadow: var(--ks-glass-shadow) !important;
+}
+
+html.ks .player-container-wIELK .volume-change-indicator-EWypD .volume-icon-zn9zT {
+    width: 48px !important;
+    height: 48px !important;
+    color: var(--ks-ink) !important;
+    filter: none !important;
+}
+
+html.ks .player-container-wIELK .volume-change-indicator-EWypD .volume-slider-FKN0X {
+    --track-size: 4px;
+    --thumb-size: 0px;
+}
+
+html.ks .volume-change-indicator-EWypD .track-gItfW:not([class*="audio-boost"]) {
+    background: rgba(255, 255, 255, 0.22) !important;
+    opacity: 1 !important;
+}
+
+html.ks .volume-change-indicator-EWypD .track-after-pUXC0:not([class*="audio-boost"]) {
+    background: var(--ks-ink) !important;
+}
+
+html.ks .player-container-wIELK .next-video-popup-container-H4wnL {
+    overflow: hidden;
+    border-radius: 24px !important;
+    font-family: var(--ks-font);
+}
+
+html.ks .next-video-popup-container-H4wnL .name-sIiDL {
+    color: var(--ks-ink) !important;
+}
+
+html.ks .next-video-popup-container-H4wnL .button-container-i4F7t {
+    border: 0 !important;
+    border-radius: var(--ks-radius-pill) !important;
+    background: var(--ks-fill) !important;
+    opacity: 1 !important;
+}
+
+html.ks .next-video-popup-container-H4wnL .button-container-i4F7t.play-button-Dluk6 {
+    background: var(--ks-ink) !important;
+}
+
+html.ks .next-video-popup-container-H4wnL .button-container-i4F7t.play-button-Dluk6 :is(.icon-N3Ewm, .label-zOq_w) {
+    color: var(--ks-ink-dark) !important;
+}
+
+html.ks .next-video-popup-container-H4wnL .button-container-i4F7t:is(:hover, :focus-visible) {
+    outline: 2px solid var(--ks-ink) !important;
+    outline-offset: 2px;
+}
+
+/* ---- line icons: swap Stremio's filled glyphs, matched by their path data.
+   If a Stremio rebuild changes a path, that button simply keeps its stock icon. ---- */
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M396.097 246.1"]) > svg,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M182.593 93h-18.4"]) > svg,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M120.89 119.2"]) > svg,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M121.89 188.9"]) > svg,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M152.9 188"]) > svg,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M186.89 188"]) > svg,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M236.89 187.01"]) > svg,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M423.8 441.5"]) > svg,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M256 74.9"]) > svg,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="m313 231.21"]) > svg,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M482.6 216.7"]) > svg,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M57.48 223.57"]) > svg,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M498.9 158.06"]) > svg,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M293.6 256"]) > svg,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M256 293.594"]) > svg {
+    display: none !important;
+}
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M396.097 246.1"])::before,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M182.593 93h-18.4"])::before,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M120.89 119.2"])::before,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M121.89 188.9"])::before,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M152.9 188"])::before,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M186.89 188"])::before,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M236.89 187.01"])::before,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M423.8 441.5"])::before,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M256 74.9"])::before,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="m313 231.21"])::before,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M482.6 216.7"])::before,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M57.48 223.57"])::before,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M498.9 158.06"])::before,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M293.6 256"])::before,
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M256 293.594"])::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    flex: none;
+    background: currentColor;
+    -webkit-mask: var(--ks-ico) center / contain no-repeat;
+    mask: var(--ks-ico) center / contain no-repeat;
+}
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M396.097 246.1"]) { --ks-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M8 5.6v12.8a1 1 0 0 0 1.5.86l10.3-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z'/%3E%3C/svg%3E"); }
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M182.593 93h-18.4"]) { --ks-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Crect x='6' y='5' width='4' height='14' rx='1'/%3E%3Crect x='14' y='5' width='4' height='14' rx='1'/%3E%3C/svg%3E"); }
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M120.89 119.2"]) { --ks-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l9 6-9 6z'/%3E%3Cpath d='M18 6v12'/%3E%3C/svg%3E"); }
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M121.89 188.9"]) { --ks-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v4h3l5 4V6l-5 4z'/%3E%3Cpath d='M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11'/%3E%3C/svg%3E"); }
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M152.9 188"]) { --ks-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v4h3l5 4V6l-5 4z'/%3E%3Cpath d='M16 9a4 4 0 0 1 0 6M18 8a6 6 0 0 1 0 8'/%3E%3C/svg%3E"); }
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M186.89 188"]) { --ks-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v4h3l5 4V6l-5 4z'/%3E%3Cpath d='M16 9a4 4 0 0 1 0 6'/%3E%3C/svg%3E"); }
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M236.89 187.01"]) { --ks-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v4h3l5 4V6l-5 4z'/%3E%3C/svg%3E"); }
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M423.8 441.5"]) { --ks-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v4h3l5 4V6l-5 4z'/%3E%3Cpath d='M16 9.5l5 5M21 9.5l-5 5'/%3E%3C/svg%3E"); }
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M256 74.9"]) { --ks-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20v-5M9.3 20v-8M14.7 20V8M20 20V4'/%3E%3C/svg%3E"); }
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="m313 231.21"]) { --ks-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 18a9 9 0 1 1 15 0'/%3E%3Cpath d='M12 13.5l3.5-4'/%3E%3Ccircle cx='12' cy='13.5' r='1'/%3E%3C/svg%3E"); }
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M482.6 216.7"]) { --ks-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M7 11h4M13 11h4M7 15h6'/%3E%3C/svg%3E"); }
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M57.48 223.57"]) { --ks-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10v4M9 6v12M13 9v6M17 4v16M21 10v4'/%3E%3C/svg%3E"); }
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M498.9 158.06"]) { --ks-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='14' height='11' rx='2'/%3E%3Cpath d='M7 5h12a2 2 0 0 1 2 2v8'/%3E%3C/svg%3E"); }
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M293.6 256"]) { --ks-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Ccircle cx='5' cy='12' r='1.8'/%3E%3Ccircle cx='12' cy='12' r='1.8'/%3E%3Ccircle cx='19' cy='12' r='1.8'/%3E%3C/svg%3E"); }
+
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-container-SWhkU [class*="button-container-"]:has(> svg path[d^="M256 293.594"]) { --ks-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Ccircle cx='12' cy='5' r='1.8'/%3E%3Ccircle cx='12' cy='12' r='1.8'/%3E%3Ccircle cx='12' cy='19' r='1.8'/%3E%3C/svg%3E"); }
+
+/* the button whose menu is open (and the pressed cast button) is an inverted circle */
+html.ks .player-container-wIELK:has(.audio-menu-qB4SQ) .control-bar-buttons-menu-container-M6L0_ > .control-bar-button-FQUsj:has(path[d^="M57.48 223.57"]),
+html.ks .player-container-wIELK:has(.subtitles-menu-container-PxBRZ) .control-bar-buttons-menu-container-M6L0_ > .control-bar-button-FQUsj:has(path[d^="M482.6 216.7"]),
+html.ks .player-container-wIELK:has(.speed-menu-container-ABjzc) .control-bar-buttons-menu-container-M6L0_ > .control-bar-button-FQUsj:has(path[d^="m313 231.21"]),
+html.ks .player-container-wIELK:has(.statistics-menu-container-DhiHn) .control-bar-buttons-menu-container-M6L0_ > .control-bar-button-FQUsj:has(path[d^="M256 74.9"]),
+html.ks .player-container-wIELK:has(.options-menu-container-qlzLt) .control-bar-buttons-menu-container-M6L0_ > .control-bar-button-FQUsj:has(path[d^="M293.6 256"]),
+html.ks .control-bar-container-xsWA7 .control-bar-buttons-menu-container-M6L0_ > #ks-cast-button[aria-pressed="true"] {
+    background: var(--ks-ink) !important;
+    color: var(--ks-ink-dark) !important;
+}
+
+/* ======================= resize grips on the bar's side edges ======================= */
+
+html:not(.ks) .ks-bar-grip { display: none !important; }
+
+html.ks .ks-bar-grip {
+    position: absolute;
+    top: 16px;
+    bottom: 16px;
+    width: 16px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: ew-resize;
+    touch-action: none;
+}
+html.ks .ks-bar-grip.is-left { left: 1px; }
+html.ks .ks-bar-grip.is-right { right: 1px; }
+html.ks .ks-bar-grip::after {
+    content: "";
+    width: 4px;
+    height: 36px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.55);
+    opacity: 0;
+    transition: opacity var(--ks-dur) var(--ks-ease);
+}
+html.ks .ks-bar-grip:hover::after,
+html.ks .ks-bar-grip.is-dragging::after { opacity: 1; }
+
+/* ======================= long lists in the player menus ======================= */
+
+/* a clearly visible scrollbar, so it is obvious when there are more tracks below */
+html.ks .menu-layer-HZFG9 ::-webkit-scrollbar { width: 6px; }
+html.ks .menu-layer-HZFG9 ::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.5) !important;
+    border-radius: 3px;
+}
+html.ks .menu-layer-HZFG9 :is(.list-lt_h8, .options-container-DNn3D, .languages-list-sxIwI, .variants-list-yZo6B) {
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+}
+
+/* short windows (a 720-point-high screen): tighter rows so more tracks fit before scrolling */
+@media (max-height: 820px) {
+    html.ks .menu-layer-HZFG9 .button-container-zVLH6:is(.option-COcvW, .option-GcPlB, .language-option-O1Yr9, .variant-option-t7_LA, .option-container-m_jZq) {
+        min-height: 40px;
+        padding-top: 3px !important;
+        padding-bottom: 3px !important;
+    }
+    html.ks .menu-layer-HZFG9 .button-container-zVLH6:is(.option-COcvW, .variant-option-t7_LA) {
+        padding-top: 4px !important;
+        padding-bottom: 4px !important;
+    }
+}
