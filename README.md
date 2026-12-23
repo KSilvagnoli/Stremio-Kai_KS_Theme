@@ -1,3 +1,5 @@
+<p align="center"><img src="images/icon/ks-theme-icon-256.png" width="128" height="128" alt="KS Theme icon: a spotlight shining down, with a play symbol as the shadow in its light"></p>
+
 # KS Theme for Stremio Kai
 
 ![The home screen with the KS Theme: a full-width banner, a floating navigation pill at the top, and the Continue watching shelf below](images/hero.jpg)
@@ -62,6 +64,7 @@ Drag either end of the bar to make it wider or narrower, and it stays centred. D
 4. Start Kai.
 
 - **Switch it off and on:** `Ctrl+Alt+K`, no restart needed.
+- **Shortcut icon (optional):** right-click your Kai shortcut, choose Properties, then Change Icon, and pick [`images/icon/ks-theme.ico`](images/icon/ks-theme.ico). The theme already puts the icon in Kai's top-left corner.
 - **Remove it:** delete `portable_config\webmods\zz KS Theme` and restart Kai.
 - **Other work by an actor:** this needs your own free [TMDB](https://www.themoviedb.org/settings/api) key, saved in Kai's settings under Enhanced Metadata. Without one you still get the cast with photos, and a "Search Kai" button for the rest.
 - **Audio track preference:** this is off until you switch it on in `portable_config\script-opts\audio-prefer.conf`, which has ready-made settings for a soundbar and for headphones.

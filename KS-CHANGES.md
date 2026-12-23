@@ -11,6 +11,7 @@ are separate files, so they can be removed without touching Kai's own.
 A layer of web mods that loads after Kai's own theme and restyles it: black background,
 Inter type, glass panels, no glow, white accent. It also adds a few features.
 
+- **Logo:** the KS Theme icon (a spotlight with a play symbol as its shadow) replaces Kai's mark in the top-left corner, embedded in `20-nav.css`. Every size, the SVG masters and a `.ico` are in `images/icon/`.
 - **Navigation:** a floating pill at the top centre (Home, Discover, Library, Calendar,
   Add-ons, search, settings). Kai's side bar and top buttons are restyled into it rather
   than replaced, so keyboard and gamepad navigation keep working.
