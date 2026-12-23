@@ -1,0 +1,57 @@
+/* Audio Track Info: language on line 1, channels + format on line 2 */
+
+/* the list inside the menu fills the menu's width */
+.ks-audio-wide {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+/* text column of a track: never wider than its row */
+.ks-audio-info {
+  min-width: 0 !important;
+}
+.ks-audio-info > * {
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Stremio's own second line (the track title) is replaced by ours */
+.ks-audio-hidden {
+  display: none !important;
+}
+
+.ks-audio-line {
+  font-size: 0.9rem;
+  line-height: 1.3;
+  color: var(--color-placeholder-text, rgba(255, 255, 255, 0.5));
+}
+.ks-audio-ch {
+  font-weight: 700;
+  color: var(--foreground-color-primary, #fff);
+}
+.ks-audio-fmt {
+  margin-left: 0.45em;
+  font-weight: 600;
+  color: var(--foreground-color-primary, #fff);
+}
+.ks-audio-fmt[data-family="dolby"] { color: #8fb4ff; }
+.ks-audio-fmt[data-family="dts"] { color: #ffb574; }
+.ks-audio-fmt:empty { display: none; }
+.ks-audio-title:not(:empty)::before {
+  content: "·";
+  margin: 0 0.5em;
+}
+
+/* drag handle on the menu's left edge */
+.ks-audio-resize {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 100%;
+  cursor: ew-resize;
+  z-index: 5;
+}
+.ks-audio-resize:hover { background: rgba(255, 255, 255, 0.12); }
