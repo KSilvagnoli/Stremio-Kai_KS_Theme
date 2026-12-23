@@ -34,6 +34,8 @@
 </div>
 
 
+> **About this fork:** it adds a minimalist interface layer (KS Theme), a clearer audio track menu and an optional audio track preference. See [KS-CHANGES.md](KS-CHANGES.md). Everything below is upstream Stremio Kai's own description.
+
 <div align="center"><h2>✨ What is Stremio Kai?</h2></div>
 
 The heart of Stremio Kai — a refined fork of Stremio Community Edition — is its focus on stunning clarity, smart automation, and smooth motion even on modest hardware. For standard content, it behaves exactly like Community Edition, but adds intelligent automation and *optional* anime‑specific playback profiles when they're relevant. The "Kai" suffix reflects its purpose: a remastered take on Community Edition, enhancing the engine, UI, and automation for a premium experience.
