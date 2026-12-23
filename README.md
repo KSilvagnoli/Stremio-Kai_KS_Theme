@@ -18,6 +18,10 @@ The screenshots use made-up titles, artwork and people, so no real posters are s
 
 ![The stream picker switching between All, 4K and 1080p](images/stream_filter.gif)
 
+And here it is with real add-ons, in Kai on my own setup:
+
+![The real Dune details page in Kai with the KS Theme: the title logo, ratings, Cast and crew with photos, and 277 streams from Torrentio sorted into clean rows](images/details_real.jpg)
+
 **A player that stays out of the way.** The time is at the top. Next to it are chips for the audio, the picture, the frame rate (it follows SVP) and when the film ends. A compact control bar sits at the bottom, and it all fades away while you watch.
 
 ![The player with controls shown: title top left, clock in the middle, chips for audio, picture, frame rate and end time top right, and a compact control bar at the bottom](images/player.jpg)
