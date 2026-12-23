@@ -569,3 +569,22 @@ html.ks [class*="metadetails-content-"] [class*="video-container-"]:not(:hover, 
     html.ks [class*="metadetails-content-"] > [class*="meta-preview-container-"] { max-height: none; margin-bottom: 24px !important; }
     html.ks [class*="metadetails-content-"] > :is([class*="streams-list-container-"], [class*="videos-list-container-"]) { max-height: none; }
 }
+
+/* Metacritic: its logo is a square image that turns into a blank block in monochrome,
+   so show a small outlined "MC" label instead, like the quality badges */
+html.ks .metadata-popup-rating-item img[alt="Metacritic"],
+html.ks .hero-rating-item img[alt="Metacritic"] { display: none !important; }
+html.ks .metadata-popup-rating-item:has(img[alt="Metacritic"])::before,
+html.ks .hero-rating-item:has(img[alt="Metacritic"])::before {
+    content: "MC";
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 5px;
+    margin-right: 6px;
+    border: 1px solid rgba(242, 242, 244, 0.6);
+    border-radius: 5px;
+    font: 700 10px/1 var(--ks-font);
+    letter-spacing: 0.04em;
+    color: var(--ks-ink);
+}
