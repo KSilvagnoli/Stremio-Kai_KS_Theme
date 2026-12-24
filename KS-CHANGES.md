@@ -14,6 +14,7 @@ Inter type, glass panels, no glow, white accent. It also adds a few features.
 - **Keys (`56-keys.js`):** `Ctrl -` and `Ctrl +` move the audio 100 ms earlier or later in the player and `Ctrl 0` resets it, with an "Audio +200 ms" chip while the offset isn't zero. They no longer zoom the page. Zoom moves to `Ctrl [`, `Ctrl ]` and `Ctrl \` (100%), and is kept between starts.
 - **People without TMDB:** when TMDB can't be used (no key, or it is busy), a person's screen and the player's cast panel show what Kai's own search finds for their name, right in the overlay, instead of a "Search Kai" button. A TMDB "slow down" (429) now waits only as long as TMDB asks, then retries; the theme no longer follows Kai's one-hour TMDB pause.
 - **Wheel (`57-wheel.js`):** over the player's timeline the wheel skips ahead (up) or back (down), the same as the arrow keys and with Stremio's skip length; Shift uses the short skip. Everywhere else it is Stremio's volume, as before.
+- **Startup icon (`tools/set-startup-icon.py`):** puts the KS Theme icon into `stremio.exe` as the startup image and the window icon. Only those images change; the original is kept as `stremio original.exe`.
 - **Logo:** the KS Theme icon (a spotlight with a play symbol as its shadow) replaces Kai's mark in the top-left corner, embedded in `20-nav.css`. Every size, the SVG masters and a `.ico` are in `images/icon/`.
 - **Navigation:** a floating pill at the top centre (Home, Discover, Library, Calendar,
   Add-ons, search, settings). Kai's side bar and top buttons are restyled into it rather

@@ -80,6 +80,7 @@ Drag either end of the bar to make it wider or narrower, and it stays centred. D
 
   The offset shows as a chip at the top of the player while it isn't zero.
 - **Shortcut icon (optional):** right-click your Kai shortcut, choose Properties, then Change Icon, and pick [`images/icon/ks-theme.ico`](images/icon/ks-theme.ico). The theme already puts the icon in Kai's top-left corner.
+- **Startup and window icon (optional):** the image Kai shows while it starts, and its title-bar and taskbar icon, are built into `stremio.exe`, so the theme can't change them. With Kai closed, run `python tools/set-startup-icon.py "<your Kai folder>\stremio.exe"` (it needs `pip install lief`). It keeps the original as `stremio original.exe`; to undo, delete `stremio.exe` and rename that back. A Kai update replaces `stremio.exe`, so run it again after updating.
 - **Remove it:** delete `portable_config\webmods\zz KS Theme` and restart Kai.
 - **Other work by an actor:** this needs your own free [TMDB](https://www.themoviedb.org/settings/api) key, saved in Kai's settings under Enhanced Metadata. Without one you still get the cast with photos, and a "Search Kai" button for the rest.
 - **Audio track preference:** this is off until you switch it on in `portable_config\script-opts\audio-prefer.conf`, which has ready-made settings for a soundbar and for headphones.
