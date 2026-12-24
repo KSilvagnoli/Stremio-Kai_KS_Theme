@@ -75,6 +75,8 @@ Drag either end of the bar to make it wider or narrower, and it stays centred. D
   | `Ctrl` `]` | Zoom the interface in |
   | `Ctrl` `\` | Zoom back to 100% |
   | `C` | Cast panel in the player |
+  | Wheel over the timeline | Skip ahead (up) or back (down), like the arrow keys |
+  | Wheel anywhere else | Volume |
 
   The offset shows as a chip at the top of the player while it isn't zero.
 - **Shortcut icon (optional):** right-click your Kai shortcut, choose Properties, then Change Icon, and pick [`images/icon/ks-theme.ico`](images/icon/ks-theme.ico). The theme already puts the icon in Kai's top-left corner.
