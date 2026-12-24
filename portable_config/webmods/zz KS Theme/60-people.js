@@ -193,16 +193,19 @@
 
     const API = 'https://api.themoviedb.org/3';
     const GAP_MS = 350;                      // under 3 requests per second
+    // TMDB's 429 is a short "slow down" (its Retry-After is seconds). We wait that long and try again,
+    // and no longer follow Kai's own one-hour flag, which left the cast screens empty for an hour.
     const HOUR = 3600000;
-    const RATE_KEY = 'kai-api-ratelimit-TMDB';
+    const PAUSE_KEY = 'ks-tmdb-pause';
+    const PAUSE_MAX = 60000;
     let refusedKey = null;                   // a key TMDB answered 401 to (memory only)
 
     const keys = () => (window.MetadataModules && window.MetadataModules.apiKeys) || null;
     const readKey = () => { try { return (keys() && keys().getKey('TMDB')) || null; } catch (e) { return null; } };
 
     function pausedUntil() {
-        const t = parseInt(localStorage.getItem(RATE_KEY), 10);
-        return t > Date.now() ? t : 0;
+        const t = parseInt(localStorage.getItem(PAUSE_KEY), 10);
+        return t > Date.now() ? Math.min(t, Date.now() + PAUSE_MAX) : 0;
     }
 
     /** 'ok' | 'nokey' | 'badkey' | 'paused' */
@@ -210,15 +213,13 @@
         const key = readKey();
         if (!key) return 'nokey';
         if (key === refusedKey) return 'badkey';
-        const k = keys();
-        return pausedUntil() || (k.isRateLimited && k.isRateLimited('TMDB')) ? 'paused' : 'ok';
+        return pausedUntil() ? 'paused' : 'ok';
     }
 
-    /** A 429 stops us and Kai together: Kai keeps the same one-hour flag. */
-    function pauseTmdb() {
-        const k = keys();
-        if (k && k.markRateLimited) k.markRateLimited('TMDB', HOUR);
-        else localStorage.setItem(RATE_KEY, String(Date.now() + HOUR));
+    /** A 429: wait as long as TMDB asks (Retry-After, in seconds), 10 s if it doesn't say, at most a minute. */
+    function pauseTmdb(retryAfter) {
+        const ms = Math.min(Math.max((parseFloat(retryAfter) || 10) * 1000, 2000), PAUSE_MAX);
+        try { localStorage.setItem(PAUSE_KEY, String(Date.now() + ms)); } catch (e) { /* private mode */ }
     }
 
     function fail(code) { const e = new Error('TMDB: ' + code); e.code = code; return e; }
@@ -298,7 +299,7 @@
         const hit = await cache.get(cacheKey);
         if (hit) return hit.v;
         const state = tmdbState();
-        if (state !== 'ok') throw fail(state);
+        if (state !== 'ok' && state !== 'paused') throw fail(state);
         const old = pending[cacheKey];
         if (old) { old.wanted.push(wanted); return old.promise; }
         const job = { path: path, params: params, shape: shape, wanted: [wanted], key: cacheKey };
@@ -317,6 +318,8 @@
             if (gap > 0) await sleep(gap);
             const job = queue.shift();
             try {
+                const wait = pausedUntil() - Date.now();
+                if (wait > 0) await sleep(wait + 50);
                 const state = tmdbState();
                 if (state !== 'ok') throw fail(state);
                 if (!job.wanted.some((w) => !w || w())) throw fail('dropped');
@@ -325,6 +328,8 @@
                 cache.put(job.key, value);
                 job.resolve(value);
             } catch (e) {
+                // One 429 is retried once, after the pause TMDB asked for.
+                if (e.code === 'paused' && !job.retried) { job.retried = true; queue.unshift(job); continue; }
                 job.reject(e.code ? e : fail('error'));
             }
             delete pending[job.key];
@@ -340,7 +345,7 @@
             // v3 keys go in the query string, the same way Kai sends them. Never log this URL.
             const res = await fetch(API + job.path + '?api_key=' + encodeURIComponent(key) + (job.params || ''),
                 { signal: ctl.signal, credentials: 'omit' });
-            if (res.status === 429) { pauseTmdb(); throw fail('paused'); }
+            if (res.status === 429) { pauseTmdb(res.headers.get('Retry-After')); throw fail('paused'); }
             if (res.status === 401) { refusedKey = key; throw fail('badkey'); }
             if (res.status === 404) throw fail('notfound');
             if (!res.ok) throw fail('error');
@@ -498,8 +503,35 @@
         });
     }
 
+    /**
+     * Without TMDB: what Kai's own search finds for the name (Cinemeta, no key needed). Its search
+     * covers cast and crew, so this is usually the person's work, though it can include a title
+     * that only shares a word with the name.
+     */
+    const CINEMETA = 'https://v3-cinemeta.strem.io/catalog/';
+    async function kaiSearch(name) {
+        const idx = await libraryIndex();
+        const one = async (type) => {
+            const ctl = new AbortController();
+            const timer = setTimeout(() => ctl.abort(), 10000);
+            try {
+                const res = await fetch(CINEMETA + type + '/top/search=' + encodeURIComponent(name) + '.json', { signal: ctl.signal, credentials: 'omit' });
+                if (!res.ok) return [];
+                const d = await res.json();
+                return (d.metas || []).filter((m) => m && /^tt\d+$/.test(m.id) && m.name).map((m) => ({
+                    id: m.id, imdb: m.id, type: type, title: m.name, date: String(m.releaseInfo || ''),
+                    poster: m.poster ? m.poster.replace('/poster/small/', '/poster/medium/') : null,
+                    role: '', votes: 0, lib: libraryMatch(idx, { imdb: m.id })
+                }));
+            } catch (e) { return []; } finally { clearTimeout(timer); }
+        };
+        const [movies, series] = await Promise.all([one('movie'), one('series')]);
+        return movies.concat(series);
+    }
+
     /** IMDb id of a filmography title: the library, then Kai's database, then one request. */
     async function imdbFor(work) {
+        if (work.imdb) return work.imdb;
         if (work.lib) return work.lib;
         const s = kaiStorage();
         if (s) {
@@ -556,7 +588,8 @@
 
     function poster(work, size) {
         return el('span', { class: 'ks-ppl-poster', style: '--ks-ppl-hue:' + hue(work.title) },
-            [el('span', { class: 'ks-ppl-poster-title', text: work.title }), picture([work.poster && IMG + size + work.poster])]);
+            [el('span', { class: 'ks-ppl-poster-title', text: work.title }),
+                picture([work.poster && (/^https?:/.test(work.poster) ? work.poster : IMG + size + work.poster)])]);
     }
 
     const libTag = () => el('span', { class: 'ks-ppl-lib', text: 'In library' });
@@ -585,7 +618,7 @@
             case 'badkey': return 'TMDB did not accept the key saved in Kai\u2019s settings, so other work by ' + name + ' is not available.';
             case 'paused': {
                 const t = pausedUntil();
-                return 'TMDB asked for a pause, so other work by ' + name + ' will be available again ' + (t ? 'at ' + clock(t) : 'in about an hour') + '.';
+                return 'TMDB is busy right now, so other work by ' + name + ' will be back in ' + (t ? Math.max(1, Math.ceil((t - Date.now()) / 1000)) + ' seconds' : 'a moment') + '.';
             }
             case 'notfound': return 'TMDB has no clear match for ' + name + '.';
             default: return 'Other work by ' + name + ' could not be loaded right now.';
@@ -780,24 +813,43 @@
             scr.node.appendChild(body);
             focusOn(back);
 
-            const without = (code) => {
-                const search = button('ks-ppl-chip is-on', () => goSearch(person.name), ['Search Kai for ' + person.name]);
-                const text = el('p', { class: 'ks-ppl-note', text: reason(code, person.name) });
-                body.replaceChildren(el('div', { class: 'ks-ppl-empty' }, [text, search]));
-                if (isTop()) focusOn(search);
+            const open = () => stack.indexOf(scr) >= 0;
+            body.appendChild(el('div', { class: 'ks-ppl-works', 'aria-busy': 'true' }, skeleton('is-poster', 12)));
+
+            // No filmography from TMDB: show what Kai's search finds, right here.
+            const without = async (code) => {
+                const works = (await kaiSearch(person.name)).filter((w) => !(ctx && w.imdb === ctx.id));
+                if (!open()) return;
+                if (!works.length) {
+                    const search = button('ks-ppl-chip is-on', () => goSearch(person.name), ['Search Kai for ' + person.name]);
+                    body.replaceChildren(el('div', { class: 'ks-ppl-empty' }, [el('p', { class: 'ks-ppl-note', text: reason(code, person.name) }), search]));
+                    if (isTop()) focusOn(search);
+                    return;
+                }
+                const inLib = works.filter((w) => w.lib).length;
+                line.textContent = [plural(works.length, 'title'), inLib + ' in your library'].join(' \u00b7 ');
+                grid(scr, isTop, works, el('p', { class: 'ks-ppl-source', text: 'From Kai\u2019s search for ' + person.name + '.' }));
             };
 
-            if (tmdbState() === 'ok') body.appendChild(el('div', { class: 'ks-ppl-works', 'aria-busy': 'true' }, skeleton('is-poster', 12)));
             let info;
-            try { info = await filmography(person, ctx, () => stack.indexOf(scr) >= 0); } catch (e) {
-                if (e.code !== 'dropped' && stack.indexOf(scr) >= 0) without(e.code);
+            try { info = await filmography(person, ctx, open); } catch (e) {
+                if (e.code !== 'dropped' && open()) without(e.code);
                 return;
             }
-            if (stack.indexOf(scr) < 0) return;
+            if (!open()) return;
 
             if (info.photo) face.replaceChildren(portrait({ name: person.name, photo: info.photo }, 132));
             const inLib = info.works.filter((w) => w.lib).length;
             line.textContent = [DEPT[info.dept] || info.dept, plural(info.works.length, 'title'), inLib + ' in your library'].filter(Boolean).join(' \u00b7 ');
+            grid(scr, isTop, info.works, null);
+        });
+
+        /** Filter chips and the poster grid. */
+        function grid(scr, isTop, works, source) {
+            const chips = scr.node.querySelector('.ks-ppl-chips');
+            const body = scr.node.querySelector('.ks-ppl-body');
+            const back = scr.node.querySelector('.ks-ppl-back');
+            chips.replaceChildren();
 
             const filters = [
                 ['All', () => true, 'No titles are listed for ' + person.name + '.'],
@@ -807,8 +859,8 @@
             ];
             const show = (i) => {
                 Array.from(chips.children).forEach((c, k) => { c.classList.toggle('is-on', k === i); c.setAttribute('aria-pressed', String(k === i)); });
-                const list = info.works.filter(filters[i][1]);
-                body.replaceChildren(list.length
+                const list = works.filter(filters[i][1]);
+                body.replaceChildren(source || '', list.length
                     ? el('div', { class: 'ks-ppl-works' }, list.map(workCard))
                     : el('p', { class: 'ks-ppl-note', text: filters[i][2] }));
                 scr.node.scrollTop = 0;
@@ -817,7 +869,7 @@
             const untouched = isTop() && (document.activeElement === back || document.activeElement === document.body);
             show(0);
             if (untouched) focusOn(body.querySelector('button') || chips.firstChild);
-        });
+        }
     }
 
     function workCard(w) {
@@ -962,14 +1014,25 @@
         const person = mine.people[i];
         const isCurrent = () => panel === mine && mine.people[mine.sel] === person;
         const head = (sub) => el('div', { class: 'ks-ppl-who' }, [el('span', { class: 'ks-ppl-who-name', text: person.name }), el('span', { class: 'ks-ppl-role', text: sub })]);
-        const without = (code) => mine.strip.replaceChildren(
-            el('div', { class: 'ks-ppl-who' }, [el('span', { class: 'ks-ppl-who-name', text: person.name }), el('span', { class: 'ks-ppl-role is-long', text: reason(code, person.name) })]),
-            button('ks-ppl-all', () => goSearch(person.name), ['Search Kai'], 'Search Kai for ' + person.name));
+        const strip = (works, total) => mine.strip.replaceChildren(head(works.length ? 'Also in' : 'No other titles found'),
+            ...works.map((w) => {
+                const b = button('ks-ppl-mini', () => goTitle(w, b), [poster(w, 'w154'), el('span', { class: 'ks-ppl-ptext' }, [
+                    el('span', { class: 'ks-ppl-name', text: w.title }),
+                    el('span', { class: 'ks-ppl-meta' }, [year4(w.date) ? el('span', { text: year4(w.date) }) : null, w.lib ? libTag() : null])])]);
+                return b;
+            }),
+            total ? button('ks-ppl-all', () => openPerson(person, mine.ctx), [total === 1 ? '1 title' : 'All ' + total + ' titles']) : '');
+        // No filmography from TMDB: Kai's search for the name instead, in the same strip.
+        const without = async (code) => {
+            const found = await notCurrent(await kaiSearch(person.name), mine.ctx);
+            if (!isCurrent()) return;
+            if (found.length) return strip(found.slice().sort((a, b) => (b.lib ? 1 : 0) - (a.lib ? 1 : 0)).slice(0, 4), found.length);
+            mine.strip.replaceChildren(
+                el('div', { class: 'ks-ppl-who' }, [el('span', { class: 'ks-ppl-who-name', text: person.name }), el('span', { class: 'ks-ppl-role is-long', text: reason(code, person.name) })]),
+                button('ks-ppl-all', () => goSearch(person.name), ['Search Kai'], 'Search Kai for ' + person.name));
+        };
 
-        if (tmdbState() !== 'ok') {
-            // Someone already in our cache can still be shown while TMDB is paused.
-            mine.strip.replaceChildren(head('\u00a0'));
-        } else mine.strip.replaceChildren(head('Also in'), ...skeleton('is-strip', 4));
+        mine.strip.replaceChildren(head('Also in'), ...skeleton('is-strip', 4));
 
         // Passing quickly over people must not ask about each of them.
         setTimeout(async () => {
@@ -979,15 +1042,7 @@
             if (!isCurrent()) return;
             const others = await notCurrent(info.works, mine.ctx);
             if (!isCurrent()) return;
-            const picks = others.slice().sort((a, b) => (b.lib ? 1 : 0) - (a.lib ? 1 : 0) || b.votes - a.votes).slice(0, 4);
-            mine.strip.replaceChildren(head(picks.length ? 'Also in' : 'No other titles found'),
-                ...picks.map((w) => {
-                    const b = button('ks-ppl-mini', () => goTitle(w, b), [poster(w, 'w154'), el('span', { class: 'ks-ppl-ptext' }, [
-                        el('span', { class: 'ks-ppl-name', text: w.title }),
-                        el('span', { class: 'ks-ppl-meta' }, [year4(w.date) ? el('span', { text: year4(w.date) }) : null, w.lib ? libTag() : null])])]);
-                    return b;
-                }),
-                info.works.length ? button('ks-ppl-all', () => openPerson(person, mine.ctx), [info.works.length === 1 ? '1 title' : 'All ' + info.works.length + ' titles']) : '');
+            strip(others.slice().sort((a, b) => (b.lib ? 1 : 0) - (a.lib ? 1 : 0) || b.votes - a.votes).slice(0, 4), info.works.length);
         }, 260);
     }
 
@@ -995,7 +1050,7 @@
         const rec = await record(ctx, false).catch(() => null);
         const t = rec && norm(decode(rec.title));
         const y = rec && year4(rec.year);
-        return works.filter((w) => w.type !== ctx.type || !rec
+        return works.filter((w) => !(w.imdb && w.imdb === ctx.id)).filter((w) => w.type !== ctx.type || !rec
             || !((rec.tmdb && String(rec.tmdb) === String(w.id)) || (norm(w.title) === t && year4(w.date) === y)));
     }
 

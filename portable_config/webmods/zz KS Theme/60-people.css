@@ -400,3 +400,6 @@ html.ks .ks-ppl-panel .ks-ppl-all:hover { background: var(--ks-fill-strong); }
     html.ks .ks-ppl-chips { margin-left: 72px; }
     html.ks .ks-ppl-mini:nth-of-type(n + 4) { display: none; }
 }
+
+/* Where the titles came from, when TMDB could not be used (Kai's search) */
+html.ks .ks-ppl-source { margin: 0 0 14px; font: 500 13px/1.4 var(--ks-font); color: var(--ks-dim); }
