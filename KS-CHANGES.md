@@ -11,6 +11,7 @@ are separate files, so they can be removed without touching Kai's own.
 A layer of web mods that loads after Kai's own theme and restyles it: black background,
 Inter type, glass panels, no glow, white accent. It also adds a few features.
 
+- **Keys (`56-keys.js`):** `Ctrl -` and `Ctrl +` move the audio 100 ms earlier or later in the player and `Ctrl 0` resets it, with an "Audio +200 ms" chip while the offset isn't zero. They no longer zoom the page. Zoom moves to `Ctrl [`, `Ctrl ]` and `Ctrl \\` (100%), and is kept between starts.
 - **Logo:** the KS Theme icon (a spotlight with a play symbol as its shadow) replaces Kai's mark in the top-left corner, embedded in `20-nav.css`. Every size, the SVG masters and a `.ico` are in `images/icon/`.
 - **Navigation:** a floating pill at the top centre (Home, Discover, Library, Calendar,
   Add-ons, search, settings). Kai's side bar and top buttons are restyled into it rather

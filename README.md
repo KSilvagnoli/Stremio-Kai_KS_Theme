@@ -64,6 +64,19 @@ Drag either end of the bar to make it wider or narrower, and it stays centred. D
 4. Start Kai.
 
 - **Switch it off and on:** `Ctrl+Alt+K`, no restart needed.
+- **Keys:**
+
+  | Keys | What they do |
+  | --- | --- |
+  | `Ctrl` `-` | Audio 100 ms earlier (in the player) |
+  | `Ctrl` `+` | Audio 100 ms later (in the player) |
+  | `Ctrl` `0` | Audio offset back to zero (in the player) |
+  | `Ctrl` `[` | Zoom the interface out |
+  | `Ctrl` `]` | Zoom the interface in |
+  | `Ctrl` `\` | Zoom back to 100% |
+  | `C` | Cast panel in the player |
+
+  The offset shows as a chip at the top of the player while it isn't zero.
 - **Shortcut icon (optional):** right-click your Kai shortcut, choose Properties, then Change Icon, and pick [`images/icon/ks-theme.ico`](images/icon/ks-theme.ico). The theme already puts the icon in Kai's top-left corner.
 - **Remove it:** delete `portable_config\webmods\zz KS Theme` and restart Kai.
 - **Other work by an actor:** this needs your own free [TMDB](https://www.themoviedb.org/settings/api) key, saved in Kai's settings under Enhanced Metadata. Without one you still get the cast with photos, and a "Search Kai" button for the rest.

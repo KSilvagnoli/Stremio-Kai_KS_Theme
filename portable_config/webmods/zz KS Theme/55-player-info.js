@@ -19,8 +19,8 @@
     // Kai switches SVP off for 1 s on every seek; wait longer than that before believing it.
     var SVP_OFF_DELAY = 2500;
     // Dropped in this order when the window is too narrow.
-    var DROP_ORDER = ['fps', 'picture', 'ends', 'audio'];
-    var CHIP_ORDER = ['audio', 'picture', 'fps', 'ends'];
+    var DROP_ORDER = ['fps', 'picture', 'ends', 'offset', 'audio'];
+    var CHIP_ORDER = ['audio', 'offset', 'picture', 'fps', 'ends'];
 
     function num(v) {
         if (v === null || v === undefined || v === '' || typeof v === 'boolean') return null;
@@ -308,6 +308,14 @@
         });
     }
 
+    /** The audio offset set with Ctrl -/+ (56-keys.js), shown only while it isn't zero. */
+    function offsetLabel() {
+        var v = KS.shell.value('audio-delay');
+        if (typeof v !== 'number' && KS.keys) v = KS.keys.delay();
+        var ms = Math.round((v || 0) * 1000);
+        return ms ? 'Audio ' + (ms > 0 ? '+' : '\u2212') + Math.abs(ms) + ' ms' : '';
+    }
+
     function render() {
         if (!KS.enabled() || !inPlayer()) return;
         var nav = KS.q(KS.cls('player-container') + ' nav' + KS.cls('horizontal-nav-bar-container'));
@@ -322,6 +330,7 @@
         var values = {
             picture: ['', pictureLabel(), ''],
             audio: [audio ? channelsLabel(audio) : '', fmt[0], fmt[1]],
+            offset: ['', offsetLabel(), ''],
             fps: ['', fps ? Math.round(fps) + ' fps' : '', ''],
             ends: ['', clockOn ? endLabel(now) : '', '']
         };
